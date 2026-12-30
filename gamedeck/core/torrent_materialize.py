@@ -29,7 +29,7 @@ class TorrentMaterializeMixin(TorrentInstallTraceMixin):
             'umu_gameid': recipe.get('umu_gameid') or None,
             'store': recipe.get('store') or None,
             'origin_source': job.get('origin_source') or job.get('source_name') or recipe.get('origin_source'),
-            'coop': job.get('coop'), 'multiplayer': job.get('multiplayer'), 'source_identity':job.get('source_identity'),
+            'coop': job.get('coop'), 'multiplayer': job.get('multiplayer'), 'source_identity':job.get('source_identity'), 'trial':job.get('trial'),
         }
         if compat_tool:item['compat_tool'] = compat_tool
         game = self.installer._game(item, executable, install_dir)

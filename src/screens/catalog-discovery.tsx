@@ -186,6 +186,7 @@ export function GameSourceDiscoveryScreen(ctx: any) {
    * the first A of the first 500 ms is the one that opened the game, and does nothing; a second one is the player's. */
   const detailInstallRef = useRef<HTMLDivElement>(null), installArrivedAt = useRef(0);
   const handoff = useFocusHandoff();
+  /** the sheet's main verb (« Installer », « Jouer »), else its first control */ const mainVerb = () => detailInstallRef.current?.querySelector<HTMLElement>('[data-gd-sheet-main]') || firstControl(detailInstallRef.current);
   // Back from a game (B): its tile takes the focus in the very commit that draws the page again — before Steam gives it for a
   // moment to the rail (Découvrir's way) — and the handoff tries again after, when the tile was not yet there
   const backNow = useRef<(() => HTMLElement | null) | null>(null);
@@ -379,7 +380,7 @@ export function GameSourceDiscoveryScreen(ctx: any) {
     // The focused tile disappears: the focus goes to the page's first action at once. Until the entry is linked it reads
     // « Association au catalogue… » and A does nothing; its words then change in place, the focus stays on it.
     installArrivedAt.current = now;
-    handoff(() => (detailInstallRef.current?.querySelector<HTMLElement>('[data-gd-sheet-main]') || firstControl(detailInstallRef.current)));
+    handoff(mainVerb);
     setSelectionLocal(localEntry);
     selectedRef.current = card; setSelected(card); setDetails(null); setRemoteFacts(null); setError('');
     const alias = metadataAliasForCard(card);
@@ -420,15 +421,15 @@ export function GameSourceDiscoveryScreen(ctx: any) {
     })();
     return () => { live = false; };
   }, [selected?.id, details?.id]);
-  const close = (focusTaken = false) => {
+  const close = () => {
     under.current = [];
-    // Back on the grid: same scroll position (restore effect re-armed) and the opened tile — unless another control took the focus.
+    // Back on the grid: same scroll position (restore effect re-armed) and the opened tile.
     const from = openedFrom.current;
     // Back to a tile of the two first shelves, the hero or the local shelf: the shelves further down are drawn after the first
     // frame (homeLater), not in the task that draws the page again and gives the focus back (58 to 83 ms with all of them)
     setHomeLater(lowerAtReturn(from, mode));
     restoredKey.current = '';
-    if (!focusTaken) handoffNow(() => {
+    handoffNow(() => {
       if (!from) return anchor(mode === 'browse' ? 'browse' : 'home-entry') || anchor('home-popular') || null;
       const grid = from.shelf === 'browse' ? pageRef.current
         : rootRef.current?.parentElement?.querySelector(`[data-gd-discovery-shelf="${from.shelf.slice(5)}"] [data-gd-grid]`) || null;
@@ -508,15 +509,21 @@ export function GameSourceDiscoveryScreen(ctx: any) {
       if (!result?.ok) { setError(String(result?.error || tr('Installation impossible','Install failed')), true); return; }
       setPhase('steam');
       const fresh = await actionRpc('get_catalog_entry', [game.id], tr('Catalogue','Catalog'), 15000);
-      if (fresh?.id && syncCatalogShortcut) await syncCatalogShortcut(fresh, true);
+      if (fresh?.id && syncCatalogShortcut && !opts.trial) await syncCatalogShortcut(fresh, true);
       if (refreshCatalogCache) await refreshCatalogCache();
       if (refresh) await refresh();
       setMsg(said.ok(tr('Installé','Installed')));
-      // Said while this page is still drawn: the « installed » moment takes the focus from it (the event is then cancelled),
-      // and the page closes without putting the focus back on the tile it came from.
-      let taken = false;
-      try { taken = !window.dispatchEvent(new CustomEvent('gamedeck-installed', { detail: { ...(fresh?.id?fresh:game), page_document: detailInstallRef.current?.ownerDocument }, cancelable: true })); } catch { /* no window in a bench */ }
-      if (nova) leave(); else close(taken);
+      const now = fresh?.id ? fresh : { ...game, installed: true, installed_game_id: result.game?.id };
+      const still = selectedRef.current?.id === chosen.id && token === selectionSeq.current;
+      if (still && !nova) {
+        // The sheet stays, « Jouer » in the place of « Installer » and under the focus — a player reading further down keeps theirs
+        const verbs = detailInstallRef.current, on = verbs && focusedIn(verbs.ownerDocument);
+        setDetails(now); if (!on || verbs.contains(on)) handoff(mainVerb);
+        return;
+      }
+      // Gone from the sheet meanwhile, or back to Découvrir's own sheet: the « installed » moment waits in the Catalogue
+      try { window.dispatchEvent(new CustomEvent('gamedeck-installed', { detail: now })); } catch { /* no window in a bench */ }
+      if (nova && still) leave();
     } finally { setInstallBusy(false); setPhase(''); }
   };
   // The merged store asked for the install question: opened once the sheet knows the game, never by the A that asked
@@ -606,7 +613,7 @@ export function GameSourceDiscoveryScreen(ctx: any) {
     return <ControllerScreen sheet onBack={sheetBack} fullscreen={fullscreen}><InstallAsk key={selected.id} title={tileTitle(selected, french)} boxRef={detailInstallRef} busy={installBusy && !!busyLabel} back={sheetBack}
       problem={error || (unlinked ? tr('Ce jeu n’est pas encore dans le Catalogue de cette console. Synchronisez les sources, puis réessayez.','This game is not in this console’s Catalog yet. Sync the sources, then try again.') : '')}
       saying={busyLabel || tr('Recherche de la version à installer…','Looking for the version to install…')} retry={error && !unlinked ? () => void install() : undefined}
-      sheet={() => { setAsking(''); handoff(() => detailInstallRef.current?.querySelector<HTMLElement>('[data-gd-sheet-main]') || firstControl(detailInstallRef.current)); }} /></ControllerScreen>;
+      sheet={() => { setAsking(''); handoff(mainVerb); }} /></ControllerScreen>;
   }
   if (selected) return <ControllerScreen sheet onBack={sheetBack} fullscreen={fullscreen}>
     <StoreGamePresentation key={selected.id} trailer={settings?.game_trailer === true} onClose={fullscreen ? sheetBack : undefined} discovery={!selectionLocal} game={mergeDiscoveryMetadata(selected, remoteFacts, metadataAliasForCard(selected))} enriched={details || (details === false ? null : undefined)} activity={activity}

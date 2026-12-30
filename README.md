@@ -6,7 +6,7 @@
 
 **Un catalogue et une bibliothèque de jeux PC intégrés à Steam en mode Jeu, pensés pour la manette.**
 
-Version **2.2.0-rc942** · Plugin pour [Decky Loader](https://decky.xyz/) · Licence MIT · **Français** · [English](README.en.md)
+Version **2.2.0-rc943** · Plugin pour [Decky Loader](https://decky.xyz/) · Licence MIT · **Français** · [English](README.en.md)
 
 <!-- ai-notice -->
 > [!IMPORTANT]
@@ -127,7 +127,7 @@ GameDeck fonctionne seul et ne dépend d'aucun autre plugin. Il ajoute ses élé
 | [MediaDeck](https://github.com/GaetRekt/MediaDeck) | Pendant une vidéo, GameDeck suspend sa surveillance des pages de Steam, comme pendant un jeu. | Rien ne change. |
 | [ROMDeck](https://github.com/GaetRekt/ROMDeck) | La fiche d'un jeu propose aussi ses versions console. | La ligne n'est pas affichée. |
 | [DeckLink](https://github.com/GaetRekt/DeckLink) | GameDeck lui dit le jeu et le serveur en cours, pour que vos amis puissent vous rejoindre, et rejoint la partie d'un ami à sa demande. | Rien n'est transmis. |
-| [SplitDeck](https://github.com/GaetRekt/SplitDeck) | « Peut se jouer à deux avec SplitDeck » sur les jeux concernés ; SplitDeck retrouve les jeux installés par GameDeck. | La mention n'est pas affichée. |
+| [SplitDeck](https://github.com/GaetRekt/SplitDeck) | « Peut se jouer à deux avec SplitDeck » sur les jeux concernés, « à plusieurs » quand le jeu en accepte trois ou quatre ; SplitDeck retrouve les jeux installés par GameDeck. | La mention n'est pas affichée. |
 | Thème BC250 Nova ([BC250-Console](https://github.com/GaetRekt/BC250-Console)) | Le même dessin dans toute l'interface de Steam. | GameDeck garde son apparence. |
 
 ### Service de catalogue

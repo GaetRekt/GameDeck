@@ -4,6 +4,14 @@ Journal des versions de GameDeck, de la plus récente à la plus ancienne. Le pa
 
 **Français** · [English](CHANGELOG.en.md)
 
+## 2.2.0-rc943 — 30 décembre 2026
+
+- **Une source en panne est nommée** : quand la liste d'une source ne répond pas, le Catalogue dit laquelle, et que le jeu n'est pas en cause. Avant, il affirmait que le fichier du jeu n'était plus sur le serveur.
+- **La fiche reste ouverte à la fin d'une installation** : « Jouer » prend la place de « Installer », déjà sous le focus. Avant, la fiche se fermait et vous reveniez à la grille. Si vous aviez quitté la fiche, le bandeau « … est installé » vous attend toujours dans le Catalogue.
+- **« Depuis un fichier »** : l'installation se suit dans Téléchargements, sur la même carte que les autres, avec le focus dessus, puis « Jouer ». « Choix de l'exécutable requis » ne s'affiche plus quand il n'y a rien à choisir. « Jouer » lance aussi un jeu qui n'est pas dans le Catalogue.
+- **Au début d'un téléchargement**, la carte dit « Préparation… » au lieu de « Progression non fournie ».
+- **Avec SplitDeck** : un jeu qui accepte trois ou quatre joueurs « peut se jouer à plusieurs ». Un jeu confirmé à deux reste dit « à deux ».
+
 ## 2.2.0-rc942 — 30 décembre 2026
 
 - **« Tous les jeux » s'ouvre sur les plus récents** : par date de sortie, du plus récent au plus ancien, et plus sur les jeux déjà installés. « Trier » dit « Date de sortie », « Nom » ou « Installés d'abord ». L'ordre que vous choisissez est gardé d'un démarrage à l'autre ; dans une recherche, les résultats restent par pertinence.

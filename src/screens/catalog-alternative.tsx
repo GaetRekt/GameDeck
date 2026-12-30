@@ -400,15 +400,20 @@ export function CatalogAlternativeScreen(ctx: any) {
       if (!result?.ok) { setError(String(result?.error || tr('Installation impossible','Install failed')), true); return; }
       setPhase('steam');
       const fresh = await actionRpc('get_catalog_entry', [item.id], tr('Catalogue','Catalog'), 15000);
-      const steam = fresh?.id && syncCatalogShortcut ? await syncCatalogShortcut(fresh, true) : null;
+      const steam = fresh?.id && syncCatalogShortcut && !opts.trial ? await syncCatalogShortcut(fresh, true) : null;
       if (refreshCatalogCache) await refreshCatalogCache();
       if (refresh) await refresh();
       setMsg(steam?.ok ? said.ok(tr('Installé et ajouté à Steam','Installed and added to Steam')) : said.ok(tr(`Installé${steam?.error ? ' · synchronisation Steam : ' + steam.error : ''}`,`Installed${steam?.error ? ' · Steam sync: ' + steam.error : ''}`)));
       setRows(previous => patchInstalled(previous, String(item.id), true, String(fresh?.installed_game_id || '')));
-      // The « installed » moment takes the focus from this game's page (the event is then cancelled): no way back to the tile.
-      let taken = false;
-      try { taken = !window.dispatchEvent(new CustomEvent('gamedeck-installed', { detail: { ...(fresh?.id?fresh:item), page_document: detailBackRef.current?.ownerDocument }, cancelable: true })); } catch { /* no window in a bench */ }
-      close(); if (taken) restoreFocus.current = false; void request(page, search, state, provider, category);
+      const now = fresh?.id ? fresh : { ...item, installed: true, installed_game_id: result.game?.id };
+      if (selectedRef.current?.id === target.id) {
+        // The sheet stays, « Jouer » in the place of « Installer » and under the focus — a player reading further down keeps theirs
+        const verbs = detailBackRef.current, held = !verbs || !!verbs.querySelector('.gpfocus') || focusLost(verbs.ownerDocument);
+        staleGrid.current = true; setDetails(now); if (held) handoff(firstAction);
+      } else {   // gone from the sheet meanwhile: the « installed » moment waits in the Catalogue
+        try { window.dispatchEvent(new CustomEvent('gamedeck-installed', { detail: now })); } catch { /* no window in a bench */ }
+        void request(page, search, state, provider, category);
+      }
     } finally { setWorking(false); setPhase(''); }
   };
 

@@ -11,6 +11,7 @@ export function takeFolderChoice(): string {
 /** Only the non-secret identity/revision travels from the explicit source choice. */
 export function withReleaseContext<T extends Record<string, any>>(options:T, source:any, downloadOnly=false):T {
   if(downloadOnly===true)(options as any).download_only=true;
+  if((globalThis as any).GameDeckTrial)(options as any).trial=true;   // a trial on the console leaves nothing behind (core/trialRun.ts)
   const folder=takeFolderChoice();if(folder)(options as any).folder_choice=folder;   // « Écraser » the folder shown
   const context=source?._gsh_list_context;
   if(context&&typeof context.canonical_game_id==='string'&&/^[a-f0-9]{24}$/.test(context.catalog_revision||''))

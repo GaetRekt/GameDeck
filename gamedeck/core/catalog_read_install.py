@@ -25,9 +25,12 @@ class CatalogReadInstallMixin:
             from .splitdeck_qualified import confirmed as two   # Confirmed by SplitDeck's players (qualified.json)
             if not g.get('installed_splitdeck_photon') and two(g.get('store_appid') or g.get('steam_appid'),lib.get('install_dir')):g['installed_splitdeck_two']=True
             else:g.pop('installed_splitdeck_two',None)
+            from .splitdeck_qualified import more_than_two
+            if more_than_two(g.get('store_appid') or g.get('steam_appid'),lib.get('install_dir')):g['installed_splitdeck_many']=True   # « à plusieurs »
+            else:g.pop('installed_splitdeck_many',None)
         else:
             g['installed']=False;g['installed_game_id']=None;g['installed_version']=None;g['installed_source']=None;g['installed_source_id']=None;g['installed_origin_source']=None;g['adopted_shortcut']=False;g['adopted_external']=False;g['steam_native_link']=False;g['adopted_version_method']=None
-            g['installation_state']='not-installed';g.pop('installed_at',None);g['install_present']=False;g['missing_since']=0;g['update_declined']=None;g.pop('installed_account',None);g.pop('installed_splitdeck_eos',None);g.pop('installed_splitdeck_photon',None);g.pop('installed_edition',None)
+            g['installation_state']='not-installed';g.pop('installed_at',None);g['install_present']=False;g['missing_since']=0;g['update_declined']=None;g.pop('installed_account',None);g.pop('installed_splitdeck_eos',None);g.pop('installed_splitdeck_photon',None);g.pop('installed_splitdeck_many',None);g.pop('installed_edition',None)
         cls._project_update_state(g)
 
     @classmethod

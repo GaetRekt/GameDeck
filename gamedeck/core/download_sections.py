@@ -26,7 +26,7 @@ def sections(app, jobs, catalog):
                 'rollback_kept': bool(row.get('update_snapshot'))}
     for row in jobs:
         game = by_id.get(str(row.get('installed_game_id') or ''))
-        if not game or not session or row.get('status') != 'installed' or row.get('completed_session_id') != session:
+        if not game or not session or row.get('trial') is True or row.get('status') != 'installed' or row.get('completed_session_id') != session:
             continue
         if not row.get('completed_at') or row.get('native_completed_hidden'):
             continue

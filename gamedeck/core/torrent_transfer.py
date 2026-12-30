@@ -103,7 +103,7 @@ class TorrentTransferMixin(TorrentControlMixin, TorrentDirectMixin):
                'source_id': item.get('id'), 'catalog_id': item.get('catalog_id'), 'catalog_provider': item.get('catalog_provider'),
                'catalog_source_id': item.get('catalog_source_id'), 'version': item.get('version'), 'artwork': item.get('artwork'),
                'description': item.get('description'), 'auto_install_requested': item.get('auto_install_requested') is True, 'origin_source': item.get('origin_source') or item.get('source_name'), 'coop': item.get('coop'), 'multiplayer': item.get('multiplayer'), 'status': 'queued', 'progress': 0, 'type': 'torrent', 'uri': uri_id,
-               'transport': item.get('transport') or ('magnet' if uri.startswith('magnet:') else 'torrent-url'), 'tag': tag, 'hash': '', **{k:item[k] for k in ('release_id','canonical_game_id','installer_hints','release_installer_hints','source_identity','content_kind','automatic_update') if item.get(k)},
+               'transport': item.get('transport') or ('magnet' if uri.startswith('magnet:') else 'torrent-url'), 'tag': tag, 'hash': '', **{k:item[k] for k in ('release_id','canonical_game_id','installer_hints','release_installer_hints','source_identity','content_kind','automatic_update','trial') if item.get(k)},
                'save_path': str(save), 'content_path': '', 'dlspeed': 0, 'eta': 0, 'created_at': int(time.time()), 'last_progress_at': int(time.time()), 'last_seen_at': 0, 'recipe': self._recipe(item),
                'update_mode': bool(item.get('update_mode')), 'update_target_game_id': item.get('update_target_game_id'),
                'update_target_dir': item.get('update_target_dir'), 'update_from_version': item.get('update_from_version'),
@@ -160,7 +160,7 @@ class TorrentTransferMixin(TorrentControlMixin, TorrentDirectMixin):
              'source_id':item.get('id'),'catalog_id':item.get('catalog_id'),'catalog_provider':item.get('catalog_provider'),
              'catalog_source_id':item.get('catalog_source_id'),'version':item.get('version'),'artwork':item.get('artwork'),
              'description':item.get('description'),'status':'queued','progress':0,'type':'torrent','uri':uri,
-             'transport':'torrent-file','tag':tag,'hash':'','save_path':str(save),'content_path':'','dlspeed':0,'eta':0, **{k:item[k] for k in ('release_id','canonical_game_id','installer_hints','release_installer_hints','source_identity','content_kind','automatic_update') if item.get(k)},
+             'transport':'torrent-file','tag':tag,'hash':'','save_path':str(save),'content_path':'','dlspeed':0,'eta':0, **{k:item[k] for k in ('release_id','canonical_game_id','installer_hints','release_installer_hints','source_identity','content_kind','automatic_update','trial') if item.get(k)},
              'created_at':int(time.time()),'last_progress_at':int(time.time()),'last_seen_at':0,'recipe':self._recipe(item),
              'update_mode':False,'repair_mode':False,'operation':'install','descriptor_sha256':digest}
         if held:job['held_for_play']=True

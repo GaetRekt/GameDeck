@@ -6,7 +6,7 @@
 
 **A catalog and a library of PC games built into Steam's Game Mode, designed for the controller.**
 
-Version **2.2.0-rc942** · Plugin for [Decky Loader](https://decky.xyz/) · MIT license · [Français](../README.md) · **English**
+Version **2.2.0-rc943** · Plugin for [Decky Loader](https://decky.xyz/) · MIT license · [Français](../README.md) · **English**
 
 <!-- ai-notice -->
 > [!IMPORTANT]
@@ -129,7 +129,7 @@ GameDeck works on its own and depends on no other plugin. It adds its elements t
 | [MediaDeck](https://github.com/GaetRekt/MediaDeck) | While a video plays, GameDeck stops watching Steam's pages, as during a game. | Nothing changes. |
 | [ROMDeck](https://github.com/GaetRekt/ROMDeck) | A game's page also offers its console versions. | The line is not shown. |
 | [DeckLink](https://github.com/GaetRekt/DeckLink) | GameDeck tells it the current game and server, so that your friends can join you, and joins a friend's game when it asks. | Nothing is passed on. |
-| [SplitDeck](https://github.com/GaetRekt/SplitDeck) | “Can be played by two on this console with SplitDeck” on the games concerned; SplitDeck finds the games GameDeck installed. | The mention is not shown. |
+| [SplitDeck](https://github.com/GaetRekt/SplitDeck) | “Can be played by two on this console with SplitDeck” on the games concerned, “by more than two” when the game takes three or four; SplitDeck finds the games GameDeck installed. | The mention is not shown. |
 | BC250 Nova theme ([BC250-Console](https://github.com/GaetRekt/BC250-Console)) | The same design across Steam's whole interface. | GameDeck keeps its look. |
 
 ### Catalog service

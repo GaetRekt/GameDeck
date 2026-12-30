@@ -18,6 +18,6 @@
     ],
     "description": "Boutique et bibliothèque de jeux PC intégrées à Steam, pensées manette, pour Decky Loader. · A store and a library for PC games built into Steam, controller-first, for Decky Loader."
   },
-  "version": "2.2.0-rc942",
+  "version": "2.2.0-rc943",
   "main": "dist/index.js"
 }

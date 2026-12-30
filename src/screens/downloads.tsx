@@ -16,8 +16,9 @@ import { PlaySettingsButton } from '../core/playSettings';
 /** « Jouer » of the moment that ends a transfer: the game's catalogue entry, then its Steam shortcut or GameDeck's launch. */
 export async function playInstalledGame(ctx: Pick<ScreenCtx, 'actionRpc' | 'setMsg' | 'runSteamShortcut'>, row: any) {
   const { actionRpc, setMsg } = ctx;
-  const entry = row?.catalog_id ? await actionRpc('get_catalog_entry', [String(row.catalog_id)], tr('Fiche du jeu','Game details'), 15000).catch(() => null) : null;
-  if (!entry?.id) { setMsg(said.error(tr('Le jeu installé est introuvable dans le Catalogue.','The installed game is not in the Catalog.'))); return; }
+  const entry = row?.catalog_id ? await actionRpc('get_catalog_entry', [String(row.catalog_id)], tr('Fiche du jeu','Game details'), 15000).catch(() => null)
+    : await actionRpc('get_game', [row?.installed_game_id], tr('Jeu local','Local game'), 10000).then((game: any) => game?.id && { ...game, id: '', installed: true, installed_game_id: game.id }).catch(() => null);
+  if (!entry?.id && !entry?.installed_game_id) { setMsg(said.error(tr('Le jeu installé est introuvable dans le Catalogue.','The installed game is not in the Catalog.'))); return; }
   const r = await playCatalogGame(entry, { actionRpc, runSteamShortcut: ctx.runSteamShortcut });
   setMsg(r.ok ? said.ok(r.text) : said.error(r.text));
 }

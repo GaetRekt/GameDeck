@@ -207,4 +207,12 @@ def hold(pipe, job, chosen, analysis, candidate=''):
     return {'ok': False, 'needs_selection': True, 'error': message, 'analysis': analysis, 'job': patched}
 
 
-__all__ = ['disc_images', 'doubt_of', 'doubted_lead', 'held_message', 'hold', 'mark_doubts']
+def settled(pipe, jid, answer):
+    """The answer of a program taken by itself: its line stays « Installation » meanwhile, never one second of « Choix requis »
+    nobody has to make; one that was refused without a word on its line is then the player's choice."""
+    if not (isinstance(answer, dict) and answer.get('ok')) and (pipe.get(jid, False) or {}).get('status') == 'installing':
+        pipe._patch(jid, status='needs-selection')
+    return answer
+
+
+__all__ = ['disc_images', 'doubt_of', 'doubted_lead', 'held_message', 'hold', 'mark_doubts', 'settled']

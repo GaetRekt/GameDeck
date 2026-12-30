@@ -4,7 +4,7 @@ import { showModalWithFocusReturn } from './focusReturn';
 import { linearRowButton } from '../controllerLinearNav';
 import { tr } from './i18n';
 import { GdButton, said } from '../ui/gd';
-import { expectInstall } from './requestedInstallDriver';
+import { expectInstall } from './requestedInstallDriver'; import { focusTransferRow } from './storeEntryFocus'; import { followTransfer } from './storeDownloads';
 // the charter's meta size (16 px times the text scale), written once here
 const FS_META = 'var(--gd-fs-meta, calc(16px * var(--cx-text-scale, 1)))';
 
@@ -76,17 +76,18 @@ export async function installFromLocalFile(ctx: any): Promise<any | null> {
   const roots = await actionRpc('get_storage_roots', [], tr('Stockage', 'Storage'), 20000);
   const choice = await askLocalInstall(seen, Array.isArray(roots) ? roots : [], size);
   if (!choice) return null;
-  const r = await actionRpc('install_local_file', [seen.path, choice.title, { install_root: choice.root }], tr('Installation', 'Installation'), 60000);
+  const r = await actionRpc('install_local_file', [seen.path, choice.title, { install_root: choice.root, ...((globalThis as any).GameDeckTrial ? { trial: true } : {}) }], tr('Installation', 'Installation'), 60000);
   if (!r?.ok || !r.torrent_job) { if (!r?.rpc_error) setMsg(said.error(r?.error || tr('Installation impossible', 'Installation failed'))); return null; }
   expectInstall(String(r.torrent_job.id || ''));   // its Steam shortcut, even when it is installed before the next look
   setMsg(said.ok(tr(`Installation de ${choice.title} lancée`, `Installing ${choice.title}`)));
   return r.torrent_job;
 }
 
-/** Opens the transfer of a local install on the screen that shows its progress, choices and « Annuler ». */
+/** Followed as the Catalogue's other installs: its card in Téléchargements, under the focus, then « Jouer ». The panel, without cards: its page. */
 export async function openLocalFileInstall(ctx: any): Promise<void> {
   const job = await installFromLocalFile(ctx);
   if (!job?.id) return;
+  if (ctx.fullscreen) { if (ctx.view === 'downloads') followTransfer(job.id); else { focusTransferRow(job.id); ctx.setView('downloads'); } await ctx.refreshLive?.(); return; }
   ctx.setSelectedTorrentJob?.(job);
   ctx.setTorrentAnalysis?.(null);
   ctx.setView('torrent:' + job.id);

@@ -11,7 +11,7 @@ from .gamesourcehub_media import media_service_meta
 from ..core.secure_fetch import fetch_json_large
 from .manager_shared import REMOTE_CATALOG_MAX_BYTES, REMOTE_CATALOG_TIMEOUT, SOURCE_HTTP_HEADERS
 from .manifest_support import ManifestSupportMixin, discover_federated_catalogs
-from .manifest_refresh import ensure_refresh_for_search, refresh_for_search, release_document, prepare_variants, resting
+from .manifest_refresh import ensure_refresh_for_search, refresh_for_search, release_document, prepare_variants, resting, named
 from ..core.json_stream import StreamedDocument
 from .gamesourcehub_downloads import unit_variants, unit_resolve, invalidate_unit
 class ManifestProvider(ManifestSupportMixin, GameSourceHubIndexMixin, GameSourceHubMixin, GameSourceHubResolverMixin, Provider):
@@ -155,7 +155,7 @@ class ManifestProvider(ManifestSupportMixin, GameSourceHubIndexMixin, GameSource
         handled, unit = await unit_resolve(self, gid, source_hint)
         if handled:return unit
         if not self._items and not self._normalized_rows:
-            await self.refresh()
+            await named(self, self.refresh())
         if self._schema == GSH_SCHEMA:return await asyncio.to_thread(self._gsh_resolve_for_id, gid)
         if self._schema == GSH_INDEX_SCHEMA:
             row=await asyncio.to_thread(self._gsh_index_full_row,gid)

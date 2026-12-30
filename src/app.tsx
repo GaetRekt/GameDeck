@@ -72,7 +72,7 @@ import { gx } from './core/gdLook';
 /** Every text field of the screens is the charter's (stable identity: a field defined per render would lose its focus). */
 function CxTextField(props: any) { return <CxField><TextField {...props} /></CxField>; }
 export type AppProps = { fullscreen?: boolean; initialView?: string; storeEntryView?: string; frontendVersion?: string };
-function useAppScreen({ fullscreen = false, initialView = 'home', storeEntryView, frontendVersion = '2.2.0-rc942' }: AppProps = {}) {
+function useAppScreen({ fullscreen = false, initialView = 'home', storeEntryView, frontendVersion = '2.2.0-rc943' }: AppProps = {}) {
   const initialTab = useMemo(() => initialView === 'catalog-discovery' ? (storeEntryView ?? consumeRequestedStoreEntry(initialView)) : initialView, [initialView, storeEntryView]);
   const storeMode = fullscreen && initialView === 'catalog-discovery';
   const { view, setView, replaceView, lastBackView, viewNow, goBack: historyBack } = useStoreNavigation(initialTab, storeMode, !fullscreen);

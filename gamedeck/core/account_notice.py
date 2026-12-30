@@ -19,6 +19,7 @@ XBOX = 'Installation terminée · édition Microsoft Store : multijoueur par le 
 EPIC_SPLITDECK = 'Installation terminée · le multijoueur en ligne passe par Epic ; à deux sur cette console : possible avec SplitDeck (EOS Reimagined)'
 PHOTON_SPLITDECK = 'Installation terminée · peut se jouer à deux avec SplitDeck (serveur Photon local)'
 TWO_SPLITDECK = 'Installation terminée · peut se jouer à deux avec SplitDeck'
+MANY_SPLITDECK = 'Installation terminée · peut se jouer à plusieurs avec SplitDeck'
 GOG_EDITION = 'Installation terminée · édition GOG : son multijoueur passe par GOG Galaxy, pas par Steam'
 GOG_SOLO = 'Installation terminée · édition GOG'
 STORE_EDITION = 'Installation terminée · édition Microsoft Store : elle ne démarre que par le Microsoft Store, une autre édition est à préférer'
@@ -129,7 +130,9 @@ def install_done(game):
     from .splitdeck_photon import qualified as photon   # SplitDeck 0.3.208's local Photon server (Luxon)
     if isinstance(game, dict) and photon(game):
         return tr(PHOTON_SPLITDECK, 'Install complete · can be played by two on this console with SplitDeck (local Photon server)')
-    from .splitdeck_qualified import confirmed as two   # Confirmed by SplitDeck's players
+    from .splitdeck_qualified import confirmed as two, more_than_two   # Confirmed by SplitDeck's players
+    if isinstance(game, dict) and more_than_two(game.get('store_appid'), game.get('install_dir')):
+        return tr(MANY_SPLITDECK, 'Install complete · can be played by more than two on this console with SplitDeck')
     if isinstance(game, dict) and two(game.get('store_appid'), game.get('install_dir')):
         return tr(TWO_SPLITDECK, 'Install complete · can be played by two on this console with SplitDeck')
     if isinstance(game, dict) and _community(game.get('store_appid')):   # Plutonium or CB, prepared once with the user
@@ -144,4 +147,4 @@ def _community(appid):
     return type(appid) is int and (appid in BASES or any(appid in game['appids'] for game in GAMES.values()))
 
 
-__all__ = ['DONE', 'EPIC', 'ONLINE', 'EPIC_MULTIPLAYER', 'EPIC_SPLITDECK', 'GOG_EDITION', 'GOG_SOLO', 'NO_FIX', 'PHOTON_SPLITDECK', 'STORE_EDITION', 'TWO_SPLITDECK', 'XBOX', 'account', 'install_done']
+__all__ = ['DONE', 'EPIC', 'ONLINE', 'EPIC_MULTIPLAYER', 'EPIC_SPLITDECK', 'GOG_EDITION', 'GOG_SOLO', 'MANY_SPLITDECK', 'NO_FIX', 'PHOTON_SPLITDECK', 'STORE_EDITION', 'TWO_SPLITDECK', 'XBOX', 'account', 'install_done']

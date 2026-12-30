@@ -5,7 +5,7 @@ from .redaction import redact_text
 
 
 async def record_completion(app, result, item):
-    if not result.get('ok') or result.get('queued') or item.get('kind') not in {'http', 'gogdl', 'itch', 'flatpak'}:
+    if not result.get('ok') or result.get('queued') or item.get('trial') is True or item.get('kind') not in {'http', 'gogdl', 'itch', 'flatpak'}:
         return
     if (result.get('game') or {}).get('flatpak_preinstalled'):
         return

@@ -48,7 +48,7 @@ class InstallerBackendMixin:
             return {'ok': False, 'error': 'Unsupported artifact kind'}
         try:
             def started(did):
-                self.downloads.patch(did, **{k:item[k] for k in ('catalog_id','catalog_provider','catalog_source_id','artwork','version','origin_source','update_mode') if k in item})
+                self.downloads.patch(did, **{k:item[k] for k in ('catalog_id','catalog_provider','catalog_source_id','artwork','version','origin_source','update_mode','trial') if k in item})
             src = await self.downloads.http(item['url'], item.get('filename', 'game.bin'), item.get('checksum'), item.get('title'), on_started=started)
         except DownloadCancelled:
             return {'ok': False, 'cancelled': True, 'error': tr('Téléchargement annulé', 'Download cancelled')}

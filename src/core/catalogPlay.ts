@@ -27,7 +27,9 @@ export async function playCatalogGame(entry: any, deps: PlayDeps): Promise<PlayO
   if (appId > 0 && deps.runSteamShortcut(appId)) return { ok: true, text: tr(`Lancement de ${String(entry?.title || 'ce jeu')}…`, `Starting ${String(entry?.title || 'this game')}…`), via: 'steam' };
   // an adopted shortcut is Steam's: GameDeck has no launch of its own for it
   if (entry?.adopted_shortcut) return { ok: false, text: tr('Steam ne lance pas ce raccourci pour l’instant : ouvrir la page du jeu.', 'Steam does not start this shortcut right now: open the game page.'), via: 'none' };
-  const r = await deps.actionRpc('launch_catalog', [String(entry?.id || ''), false], tr('Lancement', 'Starting'), 60000).catch(() => null);
+  // a game installed from a file has no entry of the Catalogue: it is started by its own id
+  const own = !entry?.id && entry?.installed_game_id;
+  const r = await deps.actionRpc(own ? 'launch_game' : 'launch_catalog', own ? [own] : [String(entry?.id || ''), false], tr('Lancement', 'Starting'), 60000).catch(() => null);
   if (r?.ok) return { ok: true, text: r?.preparing && r?.message ? String(r.message) : tr(`Lancement de ${String(entry?.title || 'ce jeu')}…`, `Starting ${String(entry?.title || 'this game')}…`), via: 'gamedeck' };
   return { ok: false, text: String(r?.error || tr('Le jeu n’a pas pu démarrer.', 'The game could not start.')), via: 'none' };
 }

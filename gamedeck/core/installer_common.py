@@ -13,7 +13,7 @@ class InstallerCommonMixin(InstallerDiscoveryMixin, InstallerRootsMixin):
                  'flatpak_app_id', 'flatpak_remote', 'flatpak_preinstalled', 'checksum', 'release_url', 'umu_gameid', 'store',
                  'release_store', 'content_kind', 'emulator', 'languages', 'language_count', 'multi_language', 'has_dlc', 'all_dlcs',
                  'dlc_count', 'bonuses', 'bonus_count', 'has_bonus', 'release_group', 'source_added_at', 'origin_source',
-                 'coop', 'multiplayer', 'source_identity', 'onlinefix_profile', 'steam_shortcut_recipe', 'steam_direct_shortcut')
+                 'coop', 'multiplayer', 'source_identity', 'onlinefix_profile', 'steam_shortcut_recipe', 'steam_direct_shortcut', 'trial')
     WINDOWS_EXT = ('.exe', '.msi', '.bat', '.cmd')
 
     def _game(self, item, executable, install_dir=None):

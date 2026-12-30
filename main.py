@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
 
 import decky  # noqa: E402
 
-BACKEND_VERSION = "2.2.0-rc942"
+BACKEND_VERSION = "2.2.0-rc943"
 _APP_IMPORT_ERROR = ""
 _APP_IMPORT_TRACE = ""
 try:

@@ -4,6 +4,14 @@ GameDeck's versions, newest first. The installable package of each version is on
 
 [Français](CHANGELOG.md) · **English**
 
+## 2.2.0-rc943 — 30 December 2026
+
+- **A source that is down is named**: when a source's list does not answer, the Catalog says which one, and that the game is not at fault. Before, it claimed the game's file was no longer on the server.
+- **The game's details stay open when an install ends**: “Play” takes the place of “Install”, already under the focus. Before, they closed and you were back on the grid. If you had left them, the “… is installed” banner still waits for you in the Catalog.
+- **“From a file”**: the install is followed in Downloads, on the same card as the others, with the focus on it, then “Play”. “Pick the executable” no longer shows when there is nothing to choose. “Play” also starts a game that is not in the Catalog.
+- **At the start of a download**, the card says “Getting ready…” instead of “Progress not given”.
+- **With SplitDeck**: a game that takes three or four players “can be played by more than two”. A game confirmed for two is still said for two.
+
 ## 2.2.0-rc942 — 30 December 2026
 
 - **“All games” opens on the newest ones**: by release date, the latest first, and no longer on the games already installed. “Sort” says “Release date”, “Name” or “Installed first”. The order you choose is kept from one start to the next; in a search, the results stay by relevance.

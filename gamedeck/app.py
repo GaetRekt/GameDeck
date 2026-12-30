@@ -62,7 +62,7 @@ from .core.steam_catalog_population import SteamCatalogPopulation
 from .domains import ControlDomain, CatalogDomain, MetadataDomain, InstallationDomain, BackupDomain, UpdateDomain, DiagnosticsDomain, CertificationDomain
 
 class GameDeckApp(ControlDomain, CatalogDomain, MetadataDomain, InstallationDomain, BackupDomain, UpdateDomain, DiagnosticsDomain, CertificationDomain):
- VERSION = "2.2.0-rc942"
+ VERSION = "2.2.0-rc943"
  SEARCH_CONCURRENCY = 4
  SEARCH_PROVIDER_TIMEOUT = 25.0
  SEARCH_GLOBAL_TIMEOUT = 35.0

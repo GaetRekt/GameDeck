@@ -1,6 +1,7 @@
 """Cancellation-safe shared refresh used by interactive manifest searches."""
 import asyncio
 from ..core.runtime_metrics import count
+from .source_down import named
 from .manifest_search_metrics import measured_refresh, resting, wait_for_refresh, settle_refresh
 
 from ..core.gil_friendly import release_owned
@@ -55,5 +56,5 @@ async def release_document(doc_box, stale_box):
 async def prepare_variants(provider):
     """A persisted chooser must initialize its provider, not invent a missing link."""
     if provider._schema is None and not provider._items and not provider._normalized_rows:
-        await wait_for_refresh(ensure_refresh_for_search(provider))
+        await named(provider, wait_for_refresh(ensure_refresh_for_search(provider)))
     return bool(provider._items or provider._normalized_rows)

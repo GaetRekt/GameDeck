@@ -1,6 +1,6 @@
 {
   "name": "gamedeck",
-  "version": "2.2.0-rc942",
+  "version": "2.2.0-rc943",
   "private": true,
   "scripts": {
     "build": "rollup -c scripts/rollup.config.js && node scripts/stamp_bundle.cjs",

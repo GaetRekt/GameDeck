@@ -6,6 +6,7 @@ import { tr } from '../core/i18n';
 import { CxMessage, said } from '../ui/gd';
 import { confirmDestructive } from '../core/destructiveConfirm';
 import { gx } from '../core/gdLook';
+import { sourceFiles } from './source-add';
 
 export function SourceHealthDates({provider:p}: {provider:any}) {
   const locale=useSteamLocale();
@@ -22,7 +23,7 @@ export function SourceHealthDates({provider:p}: {provider:any}) {
 }
 
 export function renderSourceDetail(ctx: ScreenCtx): any {
-  const { ButtonItem, ControllerScreen, PanelSection, PanelSectionRow, ProgressBar, TextField, actionRpc, passiveRpc, confirmAction, fillSourceFromPhone, fullscreen, goBack, header, itchKey, msg, openPairing, pickFile, pickFolder, providers, refresh, remoteSourceTypes, replaceView, setItchKey, setMsg, setMsgRaw, setSourceActionResult, setSourceBusy, setSrcAux, setSrcLocation, setSrcName, settings, sourceActionResult, sourceBusy, sourceLabel, srcAux, srcLocation, srcName, srcType, status, view } = ctx;
+  const { ButtonItem, ControllerScreen, PanelSection, PanelSectionRow, ProgressBar, TextField, actionRpc, passiveRpc, confirmAction, fillSourceFromPhone, fullscreen, goBack, header, itchKey, msg, openPairing, pickFile, providers, refresh, remoteSourceTypes, replaceView, setItchKey, setMsg, setMsgRaw, setSourceActionResult, setSourceBusy, setSrcAux, setSrcLocation, setSrcName, settings, sourceActionResult, sourceBusy, sourceLabel, srcAux, srcLocation, srcName, srcType, status, view } = ctx;
 
     const id = view.slice(7),
       p = providers.find((x: any) => x.id === id);
@@ -102,12 +103,7 @@ export function renderSourceDetail(ctx: ScreenCtx): any {
           <PanelSectionRow>
             <div style={{ fontSize:'var(--gd-fs-meta,13px)', opacity: 0.7 }}>{tr(`ID : ${id} · Type : `,`ID: ${id} · Type: `)}{sourceLabel[p?.type] || p?.type}</div>
           </PanelSectionRow>
-          {p?.type==='localfolder'&&<PanelSectionRow><ButtonItem layout="below" description={srcLocation||tr('Aucun dossier choisi','No folder chosen')} onClick={async()=>{const v=await pickFolder(srcLocation||settings.install_root||status.home||'/');if(v)setSrcLocation(v);}}>{tr('Choisir le dossier…','Choose the folder…')}</ButtonItem></PanelSectionRow>}
-          {p?.type==='itch'&&<PanelSectionRow><ButtonItem layout="below" description={srcLocation||tr('Détection automatique si vide','Detected automatically if empty')} onClick={async()=>{const v=await pickFile(srcLocation||status.home||'/');if(v)setSrcLocation(v);}}>{tr('Choisir butler…','Choose butler…')}</ButtonItem></PanelSectionRow>}
-          {p?.type==='gog'&&<>
-            <PanelSectionRow><ButtonItem layout="below" description={srcLocation||tr('Détection Heroic automatique si vide','Heroic detected automatically if empty')} onClick={async()=>{const v=await pickFile(srcLocation||status.home||'/',['json']);if(v)setSrcLocation(v);}}>{tr('Choisir l’auth Heroic…','Choose the Heroic auth…')}</ButtonItem></PanelSectionRow>
-            <PanelSectionRow><ButtonItem layout="below" description={srcAux||tr('Détection gogdl automatique si vide','gogdl detected automatically if empty')} onClick={async()=>{const v=await pickFile(srcAux||status.home||'/');if(v)setSrcAux(v);}}>{tr('Choisir gogdl…','Choose gogdl…')}</ButtonItem></PanelSectionRow>
-          </>}
+          {sourceFiles(ctx,p?.type,tr('Choisir le dossier…','Choose the folder…'))}
           {settings.controller_advanced_manual&&['localfolder','itch','gog'].includes(String(p?.type||''))&&<PanelSectionRow><TextField label={tr('Chemin manuel (avancé)','Manual path (advanced)')} value={srcLocation} onChange={(e:any)=>setSrcLocation(e.target.value)}/></PanelSectionRow>}
           {settings.controller_advanced_manual&&p?.type==='gog'&&<PanelSectionRow><TextField label={tr('gogdl manuel (avancé)','Manual gogdl (advanced)')} value={srcAux} onChange={(e:any)=>setSrcAux(e.target.value)}/></PanelSectionRow>}
           {p?.type==='manifest'&&<PanelSectionRow><div style={{fontSize:'var(--gd-fs-meta,13px)',opacity:.7}}>{tr(`Service de liens : ${srcAux?'adresse réglée':'trouvé à la même adresse que la source'}`,`Link service: ${srcAux?'address set':'found at the source’s own address'}`)}</div></PanelSectionRow>}

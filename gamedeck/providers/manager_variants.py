@@ -4,7 +4,7 @@ from .manifest import ManifestProvider, FullManifestWarming
 from .gamesourcehub_download_http import StoreDownloadError
 from ..core.gsh_api_diagnostics import operation
 from .variant_request import refusal, remaining, drop_cached, recently_silent, remember_silence, forget_silence, stage
-from ..core.i18n import tr
+from ..core.i18n import tr; from .source_down import SourceDown, reason
 class ProviderVariantMixin:
     @staticmethod
     def _variant_cache_key(pid,gid,variant_id):
@@ -83,8 +83,8 @@ class ProviderVariantMixin:
             remember_silence(self,pid,gid)
             return {'ok':False,'items':[],'code':'timeout','error':tr('La source n’a pas répondu en 45 s. Vérifier le réseau, puis réessayer.', 'The source did not answer within 45 s. Check the network, then try again.'),'retryable':True,'elapsed_ms':int((time.monotonic()-t0)*1000)}
         except Exception as exc:
-            if self.logs:await asyncio.to_thread(self.logs.add,'warning',f'variants provider {pid}/{gid}: {exc}')
-            return {'ok':False,'items':[],'code':'provider-error','error':tr('Impossible de charger les méthodes de cette source. Le détail est disponible dans les journaux du Catalogue.', 'Could not load the methods of this source. The details are in the Catalog logs.'),'retryable':True,'elapsed_ms':int((time.monotonic()-t0)*1000)}
+            if self.logs:await asyncio.to_thread(self.logs.add,'warning',f'variants provider {pid}/{gid}: {reason(exc)}')
+            return {'ok':False,'items':[],'code':'provider-error','error':str(exc) if isinstance(exc,SourceDown) else tr('Impossible de charger les méthodes de cette source. Le détail est disponible dans les journaux du Catalogue.', 'Could not load the methods of this source. The details are in the Catalog logs.'),'retryable':True,'elapsed_ms':int((time.monotonic()-t0)*1000)}
         finally:
             dt=time.monotonic()-t0
             if dt>0.5 and self.logs:

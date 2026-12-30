@@ -22,7 +22,7 @@ class InstallationLibraryMixin(InstallationMediaMixin):
     from ..core.community_orphans import mark_game_removed
     await asyncio.to_thread(mark_game_removed,self,game_id)
     from ..services.requested_install import after_room_freed;after_room_freed(self)  # An extraction waiting for this room starts
-   if log_history:await asyncio.to_thread(self.history.add,'uninstall',status='ok' if r.get('ok') else 'error',catalog_id=(before or {}).get('catalog_id') or '',game_id=game_id or '',title=(before or {}).get('title') or game_id,detail=r.get('error') or 'Désinstallation terminée')
+   if log_history and (before or {}).get('trial') is not True:await asyncio.to_thread(self.history.add,'uninstall',status='ok' if r.get('ok') else 'error',catalog_id=(before or {}).get('catalog_id') or '',game_id=game_id or '',title=(before or {}).get('title') or game_id,detail=r.get('error') or 'Désinstallation terminée')
    return r
   async def uninstall_game(self,game_id,log_history=True):
    return await self._uninstall_game(game_id,log_history,False)
@@ -39,7 +39,7 @@ class InstallationLibraryMixin(InstallationMediaMixin):
    if r.get('ok'):
     fresh=await asyncio.to_thread(self.catalog.mark_uninstalled,catalog_id)
     if fresh:await asyncio.to_thread(self.steam.catalog_stage,fresh,None)
-    await asyncio.to_thread(self.history.add,'uninstall',catalog_id=catalog_id,game_id=gid,title=e.get('title'),detail='Désinstallation terminée')
+    if managed.get('trial') is not True:await asyncio.to_thread(self.history.add,'uninstall',catalog_id=catalog_id,game_id=gid,title=e.get('title'),detail='Désinstallation terminée')
    else:await asyncio.to_thread(self.history.add,'uninstall',status='error',catalog_id=catalog_id,game_id=gid,title=e.get('title'),detail=r.get('error') or 'Échec')
    return r
 

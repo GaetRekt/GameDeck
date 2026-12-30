@@ -124,10 +124,13 @@ export function noSourceNote(row:any):string{
   return tr('Aucune source pour ce téléchargement depuis plus de 15 min, et cette version n’a pas d’autre méthode : l’arrêter pour choisir une autre version, ou le laisser chercher.','No source for this download for more than 15 min, and this version has no other method: stop it to choose another version, or let it keep searching.');
 }
 
+/** The first seconds of a download, nothing received yet: it is getting ready, no percentage is missing. */
+const beginning=(row:any):boolean=>['downloading','queued'].includes(String(row?.status||''))&&!(transferPayloadBytes(row).done>0)&&!(Number(row?.dlspeed)>0);
+
 export function transferSummary(row:any):string{
   row=heldView(row);
   const pct=transferProgress(row),indeterminate=transferIndeterminate(row);
-  const parts=[transferPhaseLabel(row),...(indeterminate?[searchingTorrentSources(row)?tr('Recherche de sources pour le téléchargement','Looking for sources for the download'):tr('Progression non fournie','Progress not given')]:[tr(`${num(pct,pct%1?1:0)} %`,`${num(pct,pct%1?1:0)}%`)])];
+  const parts=[transferPhaseLabel(row),...(indeterminate?[searchingTorrentSources(row)?tr('Recherche de sources pour le téléchargement','Looking for sources for the download'):beginning(row)?tr('Préparation…','Getting ready…'):tr('Progression non fournie','Progress not given')]:[tr(`${num(pct,pct%1?1:0)} %`,`${num(pct,pct%1?1:0)}%`)])];
   const installing=String(row?.status||'')==='installing';
   const active=['downloading','queued'].includes(String(row?.status||''));
   const written=installerWrittenLabel(row);if(written)parts.push(written);

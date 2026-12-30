@@ -22,12 +22,12 @@ class ControlDataDomain:
    items=list(self.history.list(limit=max(int(limit or 200),200),event=event,status=status,catalog_id=catalog_id))
    if not event or event in {'download','torrent'}:
     for d in self.downloads.list():
-     if event and event!='download':continue
+     if d.get('trial') is True or event and event!='download':continue
      st=str(d.get('status') or '')
      if status and st!=status:continue
      items.append({'id':'download:'+str(d.get('id')),'ts':int(d.get('created_at') or 0),'event':'download','status':st,'catalog_id':d.get('catalog_id') or '','game_id':'','title':d.get('title') or d.get('id'),'detail':d.get('error') or f"{d.get('type') or 'download'} · {d.get('progress') or 0}%",'provider':'','meta':{'progress':d.get('progress'),'target':d.get('target')}})
     for j in self.torrent_pipeline.list(True):
-     if event and event!='torrent':continue
+     if j.get('trial') is True or event and event!='torrent':continue
      st=str(j.get('status') or '')
      if status and st!=status:continue
      if catalog_id and str(j.get('catalog_id') or '')!=str(catalog_id):continue

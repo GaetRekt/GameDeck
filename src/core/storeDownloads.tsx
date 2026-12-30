@@ -36,28 +36,16 @@ export function installedMoment(_items: StoreTransfer[], finished: any[], now = 
   return done.sort((a, b) => Number(b.completed_at || 0) - Number(a.completed_at || 0))[0] || null;
 }
 /** A game installed without a transfer (a direct download the install call finished itself) has its moment too: the page
- * that installed it sends « gamedeck-installed » with the Catalogue entry. */
+ * that installed it sends « gamedeck-installed » with the Catalogue entry, when the player left it meanwhile (on it, the sheet
+ * itself says « Jouer »). */
 const announced: any[] = [];
 export const INSTALLED_EVENT = 'gamedeck-installed';
-export function announceInstalled(entry: any, now = Date.now(), held = false) {
+export function announceInstalled(entry: any, now = Date.now()) {
   if (!entry?.id) return;
   const row = { id: `catalog:${entry.id}`, catalog_id: entry.id, title: entry.title, artwork: entry.artwork || {}, status: 'installed', completed_at: now / 1000 };
-  closedMoments.delete(row.id); focusFor = held ? row.id : '';
+  closedMoments.delete(row.id);
   announced.splice(0, announced.length, ...announced.filter(old => old.id !== row.id), row);
   for (const listener of listeners) listener();
-}
-/** The moment that replaces the game's own page, when the player was still on that page as the install ended (the page
- * closes with it): its « Jouer » takes the focus, once. Anywhere else the moment waits without taking it. */
-let focusFor = '';
-export function takesFocus(id: string): boolean { if (!id || focusFor !== String(id)) return false; focusFor = ''; return true; }
-/** « gamedeck-installed » received: the moment is announced and, when the focus was on the game's page, it says so to the page
- * that sent it (`preventDefault`) — that page then leaves the focus to the moment instead of putting it back on a tile. The
- * page names its own document (`page_document`): the plugin's window is not the one Steam draws the Catalogue in. */
-export function receiveInstalled(event: any, fallback?: Document | null, now = Date.now()): boolean {
-  const doc = event?.detail?.page_document || fallback, on = doc ? focusedIn(doc) : null, held = !!event?.detail?.id && !!on?.closest?.('[data-gd-game-page]');
-  announceInstalled(event?.detail, now, held);
-  if (held) { try { event.preventDefault?.(); } catch { /* a plain object in a bench */ } }
-  return held;
 }
 export function closeInstalledMoment(id: string) { closedMoments.add(String(id)); for (const listener of listeners) listener(); }
 /** The app hands over each new list of transfers, and how « Jouer » starts a game: the other pages show the moment too. */
@@ -77,18 +65,16 @@ function MomentRow({ moment, play, close, holder }: { moment: any; play: () => v
   </Focusable>;
 }
 
-/** On the Catalogue's other pages: the same moment above the page. It takes the focus only from the game's page that the
- * install closed (« Jouer » then holds it); a player busy elsewhere keeps theirs. */
+/** On the Catalogue's other pages: the same moment above the page. It never takes the focus: the player is busy there. */
 export function InstalledMomentBar() {
   const [, redraw] = useState(0);
   useEffect(() => {
     const listener = () => redraw(n => n + 1), view: any = typeof window !== 'undefined' ? window : null;
-    const onInstalled = (event: any) => { receiveInstalled(event, view?.document); };
+    const onInstalled = (event: any) => announceInstalled(event?.detail);
     listeners.add(listener); view?.addEventListener?.(INSTALLED_EVENT, onInstalled);
     return () => { listeners.delete(listener); view?.removeEventListener?.(INSTALLED_EVENT, onInstalled); };
   }, []);
   const moment = installedMoment([], lastFinished), holder = useRef<HTMLDivElement>(null), handoff = useFocusHandoff();
-  useEffect(() => { if (moment && takesFocus(String(moment.id))) handoff(() => firstControl(holder.current)); }, [moment?.id]);
   if (!moment) return null;
   // « Plus tard » removes the control that held the focus: the page below takes it, as ▼ would have
   const later = () => { const bar = holder.current, doc = bar?.ownerDocument, had = !!(doc && bar?.contains(focusedIn(doc)));
@@ -97,16 +83,31 @@ export function InstalledMomentBar() {
     play={() => { closeInstalledMoment(moment.id); void lastPlay?.(moment); }} /></>;
 }
 
+/** A transfer just started from this page itself (« Depuis un fichier »): the page does not change, its new card takes the focus. */
+let started = '';
+export function followTransfer(id: string) { started = id; }
+
 export function StoreDownloads({ items, open, cancel, pause, browse, ready=true, finished=[], play }: { ready?:boolean; items: StoreTransfer[]; open: (item: StoreTransfer) => void; cancel: (item: StoreTransfer) => boolean | Promise<boolean>; /** Y: paused, or going on again */ pause?: (item: StoreTransfer) => unknown; browse: () => void; finished?: any[]; play?: (row: any) => unknown }) {
   const {rootRef,afterRemoval}=useTransferRemovalFocus();
   const cancelTransfer=async(item:StoreTransfer)=>{try{if(await cancel(item)===true)afterRemoval(item.key);}catch{/* The parent action reports failure; do not request a focus transfer. */}};
   const [, redraw] = useState(0);
   const moment = installedMoment(items, finished), momentRef = useRef<HTMLDivElement>(null), handoff = useFocusHandoff();
+  // An install started from this page by « Depuis un fichier »: its card takes the focus from that button when it is drawn
+  const own = useRef(''), onOpener = () => { const doc = rootRef.current?.ownerDocument; return !!doc && !!focusedIn(doc)?.closest?.('[data-gd-local-file-install]'); };
+  useEffect(() => {
+    if (!started) return;
+    own.current = started; started = ''; handoff(() => rootRef.current?.querySelector<HTMLElement>(`[data-gd-download-id="${own.current}"]`) || null, onOpener);
+  });
   // The row that held the focus is gone with its transfer: « Jouer » takes it — never while the player is elsewhere
   useEffect(() => {
     if (!moment) return;
-    const doc = rootRef.current?.ownerDocument, now = doc ? focusedIn(doc) : null;
-    if (!now || now === doc?.body || rootRef.current?.contains(now)) handoff(() => firstControl(momentRef.current));
+    const doc = rootRef.current?.ownerDocument, now = doc ? focusedIn(doc) : null, mine = own.current === String(moment.id) && onOpener();
+    if (mine || !now || now === doc?.body || rootRef.current?.contains(now)) {
+      handoff(() => firstControl(momentRef.current));
+      // Steam may not know a button drawn this instant: the hand-off tries again at the next drawing, which may be seconds away
+      const again = [200, 500, 1000].map(ms => setTimeout(() => redraw(n => n + 1), ms));
+      return () => again.forEach(clearTimeout);
+    }
   }, [moment?.id]);
   const closeMoment = () => { if (!moment) return; closeInstalledMoment(moment.id); redraw(n => n + 1); handoff(() => firstControl(rootRef.current?.querySelector('[data-gd-download-id], [data-gd-download-empty-action]'))); };
   if (ready) noteDownloadsEmpty(!items.length && !moment);
@@ -125,7 +126,7 @@ export function StoreDownloads({ items, open, cancel, pause, browse, ready=true,
         return <Focusable key={item.key} className="gd-store-download-card" flow-children="row" data-gd-download-key={item.key}>
           <TransferArtwork row={item.row} />
           <div className="gd-store-download-content"><h3>{facts.title}</h3>
-            <div className="gd-store-download-summary"><b data-state={paused ? 'paused' : item.state}>{item.state === 'ready' ? tr('Installation à terminer','Install to finish') : item.state === 'error' ? tr('À vérifier','To check') : item.row.status === 'installing' ? tr('Installation','Installing') : paused ? tr('En pause','Paused') : facts.waits ? facts.waits : item.row.update_mode ? tr('Mise à jour','Update') : tr('Téléchargement','Downloading')}</b>{facts.line}</div>
+            <div className="gd-store-download-summary"><b data-state={paused ? 'paused' : item.state}>{item.state === 'ready' ? tr('Installation à terminer','Install to finish') : item.state === 'error' ? tr('À vérifier','To check') : item.row.status === 'installing' || item.row.type === 'local' ? tr('Installation','Installing') : paused ? tr('En pause','Paused') : facts.waits ? facts.waits : item.row.update_mode ? tr('Mise à jour','Update') : tr('Téléchargement','Downloading')}</b>{facts.line}</div>
             {facts.showProgress && (facts.indeterminate ? <InstallationProgress row={{ ...item.row, install_progress_indeterminate: true }} value={0} />
               : <div className="gd-store-download-bar" data-state={paused ? 'paused' : item.state} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(facts.progress)}><i style={{ width: `${facts.progress}%` }} /></div>)}
             {facts.message && <div className="gd-store-download-message">{facts.message}</div>}

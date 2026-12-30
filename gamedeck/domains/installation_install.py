@@ -20,7 +20,7 @@ class InstallationInstallMixin:
    # `source_hint`, the live release asked for: without it the provider rereads its whole catalogue (130 s) and loses the release's source identity.
    try:item=await (p.resolve(gid,source_hint=source_hint) if source_hint is not None else p.resolve(gid))
    except Exception as e:
-    await asyncio.to_thread(self.logs.add,'error',redact_text(e));return {'ok':False,'error':redact_text(e)}
+    from ..providers.source_down import reason;await asyncio.to_thread(self.logs.add,'error',redact_text(reason(e)));return {'ok':False,'error':redact_text(e)}
    return await install_resolved(self,provider,gid,item,extra)
   @operation
   async def install_catalog(self,catalog_id,provider='',source_id='',options=None):
@@ -56,7 +56,7 @@ class InstallationInstallMixin:
    if hasattr(self,'_release_matches_entry') and not self._release_matches_entry(entry,src):
     return {'ok':False,'error':tr('La version sélectionnée ne correspond plus à ce jeu. Actualiser les versions avant de réessayer.', 'The selected version no longer matches this game. Refresh the versions before trying again.'),'selection_rejected':True}
    src=fresh_install_source(entry,src,provider,source_id);steam_appid=entry.get('steam_appid');cfg=await asyncio.to_thread(self.extras.config,catalog_id)
-   extra={'install_title':str(entry.get('title') or '')[:200],'auto_install_requested':options.get('download_only') is not True,'download_only':options.get('download_only') is True,'catalog_id':catalog_id,'catalog_provider':src.get('provider'),'catalog_source_id':src.get('id'),'_expected_source_identity':src.get('source_identity'),'dlcs':cfg.get('dlcs',[])}
+   extra={'install_title':str(entry.get('title') or '')[:200],'auto_install_requested':options.get('download_only') is not True,'download_only':options.get('download_only') is True,'catalog_id':catalog_id,'catalog_provider':src.get('provider'),'catalog_source_id':src.get('id'),'_expected_source_identity':src.get('source_identity'),'dlcs':cfg.get('dlcs',[]),**({'trial':True} if options.get('trial') is True else {})}
    install_gid=src.get('id');selected=None
    if variant_id:
     if len(variant_id)>512:return {'ok':False,'error':tr('Variante invalide', 'Invalid variant')}
@@ -89,5 +89,5 @@ class InstallationInstallMixin:
      await asyncio.to_thread(self.library.merge,game.get('id'),{'steam_appid':steam_appid,'catalog_id':catalog_id,'catalog_provider':src.get('provider'),'catalog_source_id':src.get('id')})
      game=await asyncio.to_thread(self.library.get,game.get('id')) or game;result['game']=game
     await asyncio.to_thread(self.catalog.mark_installed,catalog_id,game)
-   await asyncio.to_thread(self.history.add,'install',status='queued' if result.get('queued') else ('ok' if result.get('ok') else 'error'),catalog_id=catalog_id,game_id=(result.get('game') or {}).get('id'),title=entry.get('title'),provider=src.get('provider'),detail=result.get('error') or ('Téléchargement en file' if result.get('queued') else 'Installation terminée'))
+   if options.get('trial') is not True:await asyncio.to_thread(self.history.add,'install',status='queued' if result.get('queued') else ('ok' if result.get('ok') else 'error'),catalog_id=catalog_id,game_id=(result.get('game') or {}).get('id'),title=entry.get('title'),provider=src.get('provider'),detail=result.get('error') or ('Téléchargement en file' if result.get('queued') else 'Installation terminée'))
    return result

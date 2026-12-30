@@ -3,6 +3,7 @@ from pathlib import Path
 from .base import Provider
 from ..core.secure_fetch import fetch_json_large
 from .manager_shared import REMOTE_CATALOG_MAX_BYTES, REMOTE_CATALOG_TIMEOUT
+from .source_down import named
 from .hydra_uri_groups import canonical_uri_group_methods, host_label, uri_group_summary, url_kind
 from ..core.direct_hoster import can_resolve_known_hoster
 
@@ -246,7 +247,7 @@ class HydraCompatProvider(Provider):
             return None
         return None
     async def variants(self,gid):
-        if not self._items:await self.refresh()
+        if not self._items:await named(self,self.refresh())
         def run():
             with self._cache_lock:items=list(self._items)
             base=str(gid or '').split('::method:',1)[0]
@@ -259,5 +260,5 @@ class HydraCompatProvider(Provider):
             return []
         return await asyncio.to_thread(run)
     async def resolve(self,gid):
-        if not self._items:await self.refresh()
+        if not self._items:await named(self,self.refresh())
         return await asyncio.to_thread(self._resolve_sync,gid)

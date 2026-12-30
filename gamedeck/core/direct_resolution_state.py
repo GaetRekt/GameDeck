@@ -39,7 +39,7 @@ def reserve_direct_job(self,item,normalized):
          'transport':'http-multipart' if len(normalized)>1 else 'http-archive','tag':'','hash':'',
          'save_path':str(save),'content_path':'','name':'','dlspeed':0,'eta':0,'state':'queued',
          'created_at':int(time.time()),'last_progress_at':int(time.time()),'last_seen_at':int(time.time()),
-         **{k:item[k] for k in ('release_id','canonical_game_id','installer_hints','release_installer_hints','source_identity','content_kind','catalog_variant_id','automatic_update') if item.get(k)},
+         **{k:item[k] for k in ('release_id','canonical_game_id','installer_hints','release_installer_hints','source_identity','content_kind','catalog_variant_id','automatic_update','trial') if item.get(k)},
          'recipe':self._recipe(item),'part_files':[],'direct_parts':persisted_parts,'direct_resume_requires_source':resume_requires_source,'direct_completed':{},'current_download_id':'',
          'update_mode':bool(item.get('update_mode')),'update_target_game_id':item.get('update_target_game_id'),
          'update_target_dir':item.get('update_target_dir'),'update_from_version':item.get('update_from_version'),

@@ -36,7 +36,7 @@ import { startSteamGameCovers, stopSteamGameCovers } from './core/steamGameCover
 import { startDirectResumeAfterReload, stopDirectResumeAfterReload } from './core/directResumeAfterReload';
 import { AccountSignInCard, startAccountSignInWatch } from './core/accountSignIn'; import { startGameDeckAchievements } from './core/gameDeckAchievements'; import { startGameDeckStore } from './core/storeSourceStart';
 import { tr, lang } from './core/i18n'; import { QamTitle } from './core/qamTitle'; import { CxQamPanel, cxLookJoin } from './ui/console'; import { GD_LOOK_PLUGIN } from './core/gdLook'; import { resetModuleState } from './core/moduleReset'; import { applyCollectionsKeeper } from './steamCollectionsKeeper'; import { applyPlaceholderHider } from './steamPlaceholderHide'; import { applyNameRestore } from './steamNameRestore';
-const FRONTEND_VERSION = '2.2.0-rc942';
+const FRONTEND_VERSION = '2.2.0-rc943';
 const {FullscreenStore, FullscreenGameDeck, FullscreenSettings} = fullscreenRoutes(FRONTEND_VERSION);
 export default definePlugin(() => {
   const handles: { remove: () => void }[] = [{ remove: releaseAllCapture }, beginRpcLifetime(), installFrontendTelemetry(FRONTEND_VERSION)]; // removed in reverse: the capture listeners last

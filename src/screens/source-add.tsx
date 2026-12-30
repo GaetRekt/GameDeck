@@ -2,8 +2,19 @@ import type { ScreenCtx } from '../app';
 import { tr } from '../core/i18n';
 import { CxMessage, said } from '../ui/gd';
 import { gx } from '../core/gdLook';
+/** The folder or the files a source reads on this console, by its kind: chosen the same way when it is added and when it is changed. */
+export function sourceFiles({ ButtonItem, PanelSectionRow, pickFile, pickFolder, setSrcAux, setSrcLocation, settings, srcAux, srcLocation, status }: ScreenCtx, type: string, folder: string): any {
+  return <>
+      {type==='localfolder'&&<PanelSectionRow><ButtonItem layout="below" description={srcLocation||tr('Aucun dossier choisi','No folder chosen')} onClick={async()=>{const v=await pickFolder(srcLocation||settings.install_root||status.home||'/');if(v)setSrcLocation(v);}}>{folder}</ButtonItem></PanelSectionRow>}
+      {type==='itch'&&<PanelSectionRow><ButtonItem layout="below" description={srcLocation||tr('Détection automatique si vide','Detected automatically if empty')} onClick={async()=>{const v=await pickFile(srcLocation||status.home||'/');if(v)setSrcLocation(v);}}>{tr('Choisir butler…','Choose butler…')}</ButtonItem></PanelSectionRow>}
+      {type==='gog'&&<>
+        <PanelSectionRow><ButtonItem layout="below" description={srcLocation||tr('Détection Heroic automatique si vide','Heroic detected automatically if empty')} onClick={async()=>{const v=await pickFile(srcLocation||status.home||'/',['json']);if(v)setSrcLocation(v);}}>{tr('Choisir l’auth Heroic…','Choose the Heroic auth…')}</ButtonItem></PanelSectionRow>
+        <PanelSectionRow><ButtonItem layout="below" description={srcAux||tr('Détection gogdl automatique si vide','gogdl detected automatically if empty')} onClick={async()=>{const v=await pickFile(srcAux||status.home||'/');if(v)setSrcAux(v);}}>{tr('Choisir gogdl…','Choose gogdl…')}</ButtonItem></PanelSectionRow>
+      </>}
+  </>;
+}
 export function renderSourceAdd(ctx: ScreenCtx): any {
-  const { ButtonItem, ControllerScreen, PanelSection, PanelSectionRow, ProgressBar, TextField, actionRpc, cycleSource, fillSourceFromPhone, fullscreen, goBack, header, msg, pickFile, pickFolder, refresh, remoteSourceTypes, replaceView, setMsg, setMsgRaw, setSourceActionResult, setSourceBusy, setSrcAux, setSrcId, setSrcLocation, setSrcName, settings, sourceActionResult, sourceBusy, sourceLabel, srcAux, srcId, srcLocation, srcName, srcType, status } = ctx;
+  const { ButtonItem, ControllerScreen, PanelSection, PanelSectionRow, ProgressBar, TextField, actionRpc, cycleSource, fillSourceFromPhone, fullscreen, goBack, header, msg, refresh, remoteSourceTypes, replaceView, setMsg, setMsgRaw, setSourceActionResult, setSourceBusy, setSrcAux, setSrcId, setSrcLocation, setSrcName, settings, sourceActionResult, sourceBusy, sourceLabel, srcAux, srcId, srcLocation, srcName, srcType } = ctx;
 
     const draft = (persist=false) => {
       const cfg: any = {
@@ -50,12 +61,7 @@ export function renderSourceAdd(ctx: ScreenCtx): any {
           <PanelSectionRow><TextField label={tr('Nom','Name')} value={srcName} onChange={(e: any) => setSrcName(e.target.value)} /></PanelSectionRow>
           {settings.controller_advanced_manual&&<PanelSectionRow><TextField label={tr('Identifiant (avancé)','ID (advanced)')} value={srcId} onChange={(e:any)=>setSrcId(e.target.value)}/></PanelSectionRow>}
           <PanelSectionRow><ButtonItem onClick={cycleSource}>{tr('Type : ','Type: ')}{sourceLabel[srcType] || srcType}</ButtonItem></PanelSectionRow>
-          {srcType==='localfolder'&&<PanelSectionRow><ButtonItem layout="below" description={srcLocation||tr('Aucun dossier choisi','No folder chosen')} onClick={async()=>{const v=await pickFolder(srcLocation||settings.install_root||status.home||'/');if(v)setSrcLocation(v);}}>{tr('Choisir le dossier source…','Choose the source folder…')}</ButtonItem></PanelSectionRow>}
-          {srcType==='itch'&&<PanelSectionRow><ButtonItem layout="below" description={srcLocation||tr('Détection automatique si vide','Detected automatically if empty')} onClick={async()=>{const v=await pickFile(srcLocation||status.home||'/');if(v)setSrcLocation(v);}}>{tr('Choisir butler…','Choose butler…')}</ButtonItem></PanelSectionRow>}
-          {srcType==='gog'&&<>
-            <PanelSectionRow><ButtonItem layout="below" description={srcLocation||tr('Détection Heroic automatique si vide','Heroic detected automatically if empty')} onClick={async()=>{const v=await pickFile(srcLocation||status.home||'/',['json']);if(v)setSrcLocation(v);}}>{tr('Choisir l’auth Heroic…','Choose the Heroic auth…')}</ButtonItem></PanelSectionRow>
-            <PanelSectionRow><ButtonItem layout="below" description={srcAux||tr('Détection gogdl automatique si vide','gogdl detected automatically if empty')} onClick={async()=>{const v=await pickFile(srcAux||status.home||'/');if(v)setSrcAux(v);}}>{tr('Choisir gogdl…','Choose gogdl…')}</ButtonItem></PanelSectionRow>
-          </>}
+          {sourceFiles(ctx,srcType,tr('Choisir le dossier source…','Choose the source folder…'))}
           {remoteSourceTypes.includes(srcType)&&<PanelSectionRow><TextField label="URL HTTPS" value={srcLocation} onChange={(e:any)=>setSrcLocation(e.target.value)}/></PanelSectionRow>}
           {remoteSourceTypes.includes(srcType)&&<PanelSectionRow><ButtonItem layout="below" description={tr('QR code : coller l’adresse ou les réglages complets de la source ; le Catalogue la teste puis l’enregistre','QR code: paste the address or the source’s full settings; the Catalog tests the source, then saves it')} onClick={()=>fillSourceFromPhone(true)}>{tr('Ajouter depuis mon téléphone…','Add from my phone…')}</ButtonItem></PanelSectionRow>}
           {srcType==='flathub'&&<PanelSectionRow><ButtonItem onClick={()=>setSrcLocation(srcLocation==='flathub-beta'?'flathub':'flathub-beta')}>Remote Flatpak : {srcLocation||'flathub'}</ButtonItem></PanelSectionRow>}
