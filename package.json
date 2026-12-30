@@ -1,0 +1,34 @@
+{
+  "name": "gamedeck",
+  "version": "2.2.0-rc942",
+  "private": true,
+  "scripts": {
+    "build": "rollup -c scripts/rollup.config.js && node scripts/stamp_bundle.cjs",
+    "watch": "rollup -c scripts/rollup.config.js -w",
+    "typecheck": "tsc --noEmit --noUnusedLocals",
+    "typecheck:ci": "tsc --noEmit --noUnusedLocals --noUnusedParameters"
+  },
+  "dependencies": {
+    "@decky/api": "1.2.0",
+    "@decky/ui": "4.12.1",
+    "qrcode-generator": "1.4.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-icons": "5.7.0"
+  },
+  "devDependencies": {
+    "@decky/rollup": "1.0.2",
+    "@rollup/plugin-commonjs": "28.0.9",
+    "@rollup/plugin-node-resolve": "16.0.3",
+    "@rollup/plugin-typescript": "12.3.0",
+    "@types/react": "18",
+    "@types/react-dom": "18",
+    "esbuild": "0.24.2",
+    "playwright": "1.65.1",
+    "rollup": "4.63.4",
+    "tslib": "2.8.1",
+    "typescript": "5.9.3"
+  },
+  "type": "module",
+  "packageManager": "pnpm@9.15.9"
+}

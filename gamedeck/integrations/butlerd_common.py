@@ -1,0 +1,2 @@
+class ButlerdError(RuntimeError):
+    pass

@@ -1,0 +1,1023 @@
+{
+  "schema": 1,
+  "client_version": "3.6.2",
+  "updater_commit": "42bc17bae3869a5c7740ea7fa7267a5e8420f462",
+  "upstream_manifest_sha256": "01fc73762daaea9304af48f8f32b34a7da778ac5d78814bf17ce95a35d3dca74",
+  "files": [
+    {
+      "path": "data/cef/release/chrome_100_percent.pak",
+      "bytes": 622495,
+      "sha1": "8c6d664f736414c9fa75a5eaff2b452a94875a4c",
+      "sha256": "80139849d4cf4a9dc8ad429be071229bd7538c41f5af5aed498fd981873bd4cf",
+      "transport": "lfs"
+    },
+    {
+      "path": "data/cef/release/chrome_200_percent.pak",
+      "bytes": 937172,
+      "sha1": "54b9c0240f18f7f1507ade53cf332b63926a9077",
+      "sha256": "f2a2c9dd0ec8baf6820b445a1485787c6651d3f0c8d0ec8f58a808b836fa04d0",
+      "transport": "lfs"
+    },
+    {
+      "path": "data/cef/release/chrome_elf.dll",
+      "bytes": 1437184,
+      "sha1": "21a16e168c490b557f51409673a0865024586ddd",
+      "sha256": "08ab23efb637be966b98a446e7bade2c321c40d276d1bc9b7bf2c2e372773fc1",
+      "transport": "raw"
+    },
+    {
+      "path": "data/cef/release/d3dcompiler_47.dll",
+      "bytes": 4891080,
+      "sha1": "7fea3a5664ddb084d42eaaa85fbee2dda18c5c80",
+      "sha256": "e4bc3420a28069bd13dc3be725d46676a7c0e99de221026e8c43cd6f7ed45c0b",
+      "transport": "raw"
+    },
+    {
+      "path": "data/cef/release/icudtl.dat",
+      "bytes": 10544880,
+      "sha1": "dbecf2d193ae575aba4217194d4136bd9291d4db",
+      "sha256": "ee3c8883effd90edfb0ff5b758c560cbca25d1598fcb55b80ef67e990dd19d41",
+      "transport": "raw"
+    },
+    {
+      "path": "data/cef/release/libEGL.dll",
+      "bytes": 475136,
+      "sha1": "566d84445d3bf86b7998cdda4940d150a1e23b7b",
+      "sha256": "f7d7ac7f1728e2b9005c018dd3b02e7abbb6e72cc5e6487170f4789370d0d73d",
+      "transport": "raw"
+    },
+    {
+      "path": "data/cef/release/libGLESv2.dll",
+      "bytes": 7324672,
+      "sha1": "4fea955dcbdf265c855b406e9e88ad24845aecfe",
+      "sha256": "25c093a77b4a1ea7ed6281b0fea3ff78b65b92943dd428b7b03ca30ba3d18b9f",
+      "transport": "raw"
+    },
+    {
+      "path": "data/cef/release/libcef.dll",
+      "bytes": 197456384,
+      "sha1": "04ae40d0272edfff702f530ae4c3a03b1a0d8bbd",
+      "sha256": "8bde8c3fcb0dcd9c02804a358348be5998b27fd6befc5e20fe27f7d227a257fe",
+      "transport": "lfs"
+    },
+    {
+      "path": "data/cef/release/locales/en-US.pak",
+      "bytes": 393405,
+      "sha1": "9e326b2e19369da8dd964179b5cb6e281200c459",
+      "sha256": "18b68d00be426a4f7acd4efc1e45ae296720ade13ca66d3cf768e48d814b6a25",
+      "transport": "lfs"
+    },
+    {
+      "path": "data/cef/release/resources.pak",
+      "bytes": 7745462,
+      "sha1": "122cd56eef4b50f50a4be1520b765e6142a2cbc1",
+      "sha256": "6f9dafb5d3f16b89d13c01bcd52695d0671a66f6719a6bc54a878106903516c0",
+      "transport": "lfs"
+    },
+    {
+      "path": "data/cef/release/snapshot_blob.bin",
+      "bytes": 371456,
+      "sha1": "0a5085036af5738f3b2f8ef51826ed4af914045e",
+      "sha256": "26ae3f92a5978448b709e496ea137a5541f584674189615877756c23d307c690",
+      "transport": "raw"
+    },
+    {
+      "path": "data/cef/release/v8_context_snapshot.bin",
+      "bytes": 677688,
+      "sha1": "138c7de6ea565012e2911e284bdcb89a396bbe42",
+      "sha256": "eb3bb6497db6ed980a1702ef2db9df891ea6327a6498e670d038b41f69c3ff10",
+      "transport": "raw"
+    },
+    {
+      "path": "data/cef/release/vk_swiftshader.dll",
+      "bytes": 5077504,
+      "sha1": "e2201918058c4d33e481fb4fe48f157766668d27",
+      "sha256": "48adec8fb751146ad7bff89ca44ed829c44604c35efcfb2e7fd4b37a91e24c1f",
+      "transport": "raw"
+    },
+    {
+      "path": "data/cef/release/vulkan-1.dll",
+      "bytes": 924160,
+      "sha1": "d31bf003a20c9acb6776ffef91bac6ff28e253a3",
+      "sha256": "ae91c4e7548eaf48b1a65c43f518e2c1989b4740efe82726b56b6be31cbfd1c3",
+      "transport": "raw"
+    },
+    {
+      "path": "data/discord/discord_partner_sdk.dll",
+      "bytes": 9817016,
+      "sha1": "fa1d29a68cca5074fa25d441b21ea0e64b57cb35",
+      "sha256": "46170463bf263045972fde1ccaa51b380eb1443541036a809d24f4e6a9f9c388",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/css/main.css",
+      "bytes": 228917,
+      "sha1": "3f60e823c3f65cae630a90f2a04c93f39a6971f0",
+      "sha256": "07512a35919dd461f57fb38d0bf57f1cba04bf3857f9a76fba2a007fd50e071d",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/fonts/OFL.txt",
+      "bytes": 4373,
+      "sha1": "061a0eb53e237388221e0f7b502582e16bd68dd4",
+      "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/fonts/ibm-plex-mono-400.woff2",
+      "bytes": 14708,
+      "sha1": "bb87500e3204a3a7c65d6633c79c5c840c3be8d3",
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/fonts/ibm-plex-mono-500.woff2",
+      "bytes": 14888,
+      "sha1": "d32f0e0701ac62043840131a800ce717a86e4ee2",
+      "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/fonts/rajdhani-500.woff2",
+      "bytes": 15084,
+      "sha1": "e7d0d08b1ced5e6c424aa7efb0ea5c11276e4cf5",
+      "sha256": "23afdb9b5b89b878fab04d80cc30bf41bb4f3f7e8be88e5f16a7cc7671cdb2dc",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/fonts/rajdhani-600.woff2",
+      "bytes": 15732,
+      "sha1": "dcd4cf87ae721dd01a6ee29be033c7d70f9c198d",
+      "sha256": "433a7007e4747a02a790167a6efa2625855f013970ba49b9b739a5d3db8b2601",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/fonts/rajdhani-700.woff2",
+      "bytes": 15688,
+      "sha1": "be9eae3d1d9f4fbd2208e0fd3c871b17b65b6516",
+      "sha256": "5b7e4a6f97163c2636724d4de90304fc895653dcfe64c67a7a22f26331ca5c5f",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/brand/cb-hero.png",
+      "bytes": 52433,
+      "sha1": "b064367e9405a069854fa7b32ed88ad3f69bbfc6",
+      "sha256": "0451629470a97828c6e4eb0eddf8c05af24dad1337ae17a53c3b6830450d7b11",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/bo4/capsule.jpg",
+      "bytes": 94457,
+      "sha1": "2df3404234227d2a21ec2de221d2f70493994fab",
+      "sha256": "8aa697b5780dc65c578582b75862cc286e23b97b8dbd97e9e9e0d2af06524aff",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/bo4/hero.jpg",
+      "bytes": 166627,
+      "sha1": "d46a10a3d674e5f6c95ae85fa4a6c23aa5e7d4fa",
+      "sha256": "7886f535af5903319e213cfde878741ab7b646f6963fc1fda0e6252906799c5e",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/bo4/icon.ico",
+      "bytes": 5122,
+      "sha1": "7f3b4d1acfb2a1036d53ce17dbbc8c86d46e3195",
+      "sha256": "e1540abb97f7a6576b3ad7e0522cf96cc89331eee274a9c7f3c568af393ea256",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/bo4/logo.png",
+      "bytes": 16226,
+      "sha1": "f4e8a6f0f212357f9a186ad68a1545a48d031f6a",
+      "sha256": "e75d2429467d61f4abe7871e9c4fedbd7e1ac090f85f5ca859b6dfe6f5baf456",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/boiii/capsule.jpg",
+      "bytes": 82157,
+      "sha1": "b909743c97bb70fb5b0379d6816aea932cfcf383",
+      "sha256": "aed14bb4320da1aba01273d047e1f31141b687a9c5c38fc6eb8228fd39f0530e",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/boiii/hero.jpg",
+      "bytes": 121414,
+      "sha1": "c6e4060728215657af800c844f381df11ae52cbd",
+      "sha256": "ad8fd1d6cc369de760bdf2d3ba895c60018db43df10e621f24a602fc6c54081a",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/boiii/icon.ico",
+      "bytes": 2195,
+      "sha1": "e9a5c8d50374586e80587bf0171ccb295507cc2f",
+      "sha256": "ed2d7b6208d2554264cf6d05263b156b5756705f68c10c99917a6d0060cde5e5",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/boiii/logo.png",
+      "bytes": 4976,
+      "sha1": "d87e4014f8bb4644880d4eddb8ed80e6ad91f6d2",
+      "sha256": "77ce35121b3c8a5e90bb63fcf01bb3874a7b950c662e5acc3bbc83d2106e2da0",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/cod1/capsule.jpg",
+      "bytes": 62040,
+      "sha1": "aa96fa637d78f98bcb746cdc87ef8ea97c6394fc",
+      "sha256": "d29e7e99abb13e1b535ef32da23dd78e8fee0abda6443370dc15b432b0ed760f",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/cod1/hero.jpg",
+      "bytes": 925052,
+      "sha1": "9f6abd2a1a608db8b3278141b24efd7f53281001",
+      "sha256": "15b667a732ae25fc38c288fb356bf28b1c50f1b9a7143832eeaae217b7604d80",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/cod1/icon.ico",
+      "bytes": 50504,
+      "sha1": "d607600189bf3e98d39546f271d2f5d4f6e24912",
+      "sha256": "fcfea9ce72554f79be031ae85c98e514c080618e46edeb7e8d9563a594cbc054",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/cod1/logo.png",
+      "bytes": 666251,
+      "sha1": "8b0c1c795106c35addbd4084288aff75f29eeb3e",
+      "sha256": "c5978024c2cac2cfb8c8390791e1c15fdc5a8fb208f9b00682ab5328d41e04e3",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/cod2x/capsule.jpg",
+      "bytes": 211757,
+      "sha1": "ab5ac2d9dddb891f266042068637c0ebc6a998e5",
+      "sha256": "f5bb6efd6841fe93e8b788c8b558c2ed02484e382961678a2507a6bcb92dd80b",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/cod2x/hero.jpg",
+      "bytes": 1297156,
+      "sha1": "9ebf1245621ae421556e955b0b6fcb83f9506f8d",
+      "sha256": "032305df433e444fb6be318f1c1aa3a193ab3b121bb763a6330d7ee68ca75603",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/cod2x/icon.ico",
+      "bytes": 545119,
+      "sha1": "c596143fb36f3fee98920206f96639b441b815be",
+      "sha256": "af37e9eac0de3ff0592878af000ba58c2759ca17a2c472460c559e4ba57e718f",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/cod2x/logo.png",
+      "bytes": 557830,
+      "sha1": "dab62d3182e04cab1d54b2925d4bd81f142e1940",
+      "sha256": "65af113c904124bbe62f07fa3c87116a10e48bcde75ae0efd8b66cc17add4716",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/cod4x/capsule.jpg",
+      "bytes": 84054,
+      "sha1": "2b8d3266604555886641fb45454aa7e1c540c7de",
+      "sha256": "a922acfe1c67822b048f8d9527a6aae1d007cb75c7146e19fb8c7646e2a8edac",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/cod4x/hero.jpg",
+      "bytes": 135508,
+      "sha1": "c705ba2333141f88affc4475145f312d563f1f97",
+      "sha256": "5791767fa0f626b6b19ae4ffc2eafceef6bc964ba6a918bd00a078b7aa2616f2",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/cod4x/icon.ico",
+      "bytes": 55953,
+      "sha1": "09fef681ac807a7e302cbed22db7110efc5031c1",
+      "sha256": "7172222ef6ee943bb1247a44e0e2d5c14eab3d04a19cf845d7dea53d92580a98",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/cod4x/logo.png",
+      "bytes": 69336,
+      "sha1": "91e1f0e5d8e78729ca6cb86f698497c5a38b95d5",
+      "sha256": "fb52ab0c99a1073742cb1514954da339c1bbd43ad6b7548520f3cb85d709ed51",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/coduo/capsule.png",
+      "bytes": 880657,
+      "sha1": "dfa991ec4a59c5c3cb581898bbe3b15d1ca1beb5",
+      "sha256": "1daea9a5b9640118f476f97698cc09f003b0930f3c1305927d32bff2ca49b5e3",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/coduo/hero.jpg",
+      "bytes": 644947,
+      "sha1": "f5dd1446e966ec0b2f0567f4b26145f1a0974037",
+      "sha256": "2120be30ac3e4bc13332fc15fd717eddb2d6d483f53f855a4ddb880df616169c",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/coduo/icon.ico",
+      "bytes": 61420,
+      "sha1": "4c54106d4d0b79efb4ab22cdaa4c4e86bc78d8cc",
+      "sha256": "22394a256fe16b1263f2fb03cb6adcce15a58b2f96f3c4a8ec1c1a20645ef8cd",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/coduo/logo.png",
+      "bytes": 192153,
+      "sha1": "0549becdde5421a92130d8c9b698698649bc4fb2",
+      "sha256": "26551f5591c69d016d24e334f7ff05f183f57566f57e010dd6b439e176f3dafd",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/h1-mod/capsule.jpg",
+      "bytes": 69567,
+      "sha1": "9653cca6cde34732674766a7f0a73ac7fdfecdf2",
+      "sha256": "9b930072d73101fc8b87d4123c7729bd641e921fa6e351a6ea6f9e07329b5543",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/h1-mod/hero.jpg",
+      "bytes": 141525,
+      "sha1": "0487172436d34a2fced52bad3512d4bd4522b647",
+      "sha256": "486d798117f6535036c3a41675201a7b46e3323d214197a8e714f97440295627",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/h1-mod/icon.ico",
+      "bytes": 41224,
+      "sha1": "fd53fa9fb63e87cd5523ca51a8f8c6d6e5fea7b3",
+      "sha256": "86a83cc27b894284b264fda6c8c879a0a6ebe926b71db89877034067f87c88bd",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/h1-mod/logo.png",
+      "bytes": 30294,
+      "sha1": "b100c9758187bcbf34d733e5c13f45e17c474a31",
+      "sha256": "62a331ad0e1f3fb16dc2f078c64c2e75de2bc26c1aca9df366c37300963906dd",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/h2-mod/capsule.jpg",
+      "bytes": 101537,
+      "sha1": "27e157d7a3417f8e4582c621a3bcc4dca9e6a29e",
+      "sha256": "7d6cafa107c3d17e95c18d8de3900cf41e6e65d528c4ac68f3a5abbfe6d23d90",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/h2-mod/hero.jpg",
+      "bytes": 120075,
+      "sha1": "32a4ad096a4f751dffc44aaa7c610589af99a517",
+      "sha256": "6ed24d15a2125858698c88a2debd0bb7b77ba556a41cbe00817e7db83d638113",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/h2-mod/icon.ico",
+      "bytes": 204862,
+      "sha1": "477cfd5a0bcf0526461101a342e3834e97081ea4",
+      "sha256": "1406e952f422365a291e76ef2690bd5ea67f1c1edf2bdc4b0561afa49e576431",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/h2-mod/logo.png",
+      "bytes": 26872,
+      "sha1": "772b059ebc578e6a3079c0f01ad8b9eafb3ac13b",
+      "sha256": "63db0483eaee2deb06e0ace6e3cfdaa08f6afad1242b28a3e4dcdb425e6c2bf3",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/hmw-mod/capsule.jpg",
+      "bytes": 279581,
+      "sha1": "64ed67604c7697aef7635a98db6469a60796427c",
+      "sha256": "bbb569393d49d9fa2faac3d87b18a4c49efc26d963c9280cbbddacd2e9fbc376",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/hmw-mod/hero.jpg",
+      "bytes": 19887,
+      "sha1": "b284c9c0c3ba1b3f45bd33e9d07efb09f88abc3d",
+      "sha256": "f7d658b9730d604fe32333d308b8b690131fd52744c7fe2e42f7fabe4efb3389",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/hmw-mod/icon.ico",
+      "bytes": 52852,
+      "sha1": "c22c20e0dd2ced12446e3ac5116471f7eaf3c2f3",
+      "sha256": "9204660a4e6a5c4bd4ce5e9f133fdfdc8e3d522aede77788b5da8c60776c3483",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/hmw-mod/logo.png",
+      "bytes": 7390,
+      "sha1": "9ef5b0a668f04ba326f351b4194e579c50d20ae1",
+      "sha256": "6f27e72c2cccaf01329dc166d2f434c5982932c06e99c782b5fe323e6c8bd7e4",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw4x/capsule.jpg",
+      "bytes": 96323,
+      "sha1": "1ab910901072462738dc73640c68489789e7d44e",
+      "sha256": "c9cddc54c6d256720d7a3c970b75edf9bf7db3fb9207ad9f366e608ec67dd648",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw4x/hero.jpg",
+      "bytes": 82093,
+      "sha1": "bc6e7cf05ecfdac4bd132ead14981e5840d32524",
+      "sha256": "07d766d81c9d7973c9695691a1149fb27abdc2c55cbb0023ef628be5aa6bc5b3",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw4x/icon.ico",
+      "bytes": 20852,
+      "sha1": "c82136b8e5d4f5bc8bec16ad94ddba99653b0343",
+      "sha256": "e541a1f8d25f9f7bd0de2c3ee276a020626b7c94efa34d7ad5b85ce94389480f",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw4x/logo.png",
+      "bytes": 43830,
+      "sha1": "02baae321afa275924a972db10490bdc6cdfaa92",
+      "sha256": "b5e0ed3e25e123ed599b045a5111b90bf42329521fad53ae221f79c7e86a7215",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw5/capsule.jpg",
+      "bytes": 110553,
+      "sha1": "952592a0414cb95241851d6078ae2f85f6f87d8f",
+      "sha256": "ba26ee51725f0fa57b5eae0f8bb30f7a0137cb6a1cb681383b992a5d03865d07",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw5/hero.jpg",
+      "bytes": 87436,
+      "sha1": "56fceafdd7ebf43ab096f1bebc30167ca14a2afc",
+      "sha256": "2aa4b3d5fc90a0b8600091293c62a75ebd6aab9bb2eff9102fb542ee734630bb",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw5/icon.ico",
+      "bytes": 47294,
+      "sha1": "aeeab03248ddb24838e6bf419434de756baec993",
+      "sha256": "e07a8bb3365e08f4004db885d69e61fae4cff09dd1bcb8611da1611b0d5aa748",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw5/logo.png",
+      "bytes": 17141,
+      "sha1": "904fda85074945a2dad633a5e7346d15fecfc3a0",
+      "sha256": "60183f7370bc9fb5c71f19d6c43bce10e414b17bdc24be134b00d474b2d251d8",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw6x/capsule.jpg",
+      "bytes": 166611,
+      "sha1": "5405e0d63b3609c538bee86585930ccb5e3e8fac",
+      "sha256": "d3fb75cfdaaa3d7bffcf729441963a41887cb2d5780eaa2d421f0309d1ee9ee1",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw6x/hero.jpg",
+      "bytes": 166019,
+      "sha1": "8a7db265952116073380d4c430bdc8139b75bc7a",
+      "sha256": "cbc541125d93b320b9cb4742ca84d1409b8f917ea030bfbc2d07788b9c806073",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw6x/icon.ico",
+      "bytes": 56975,
+      "sha1": "2eed8b57fd169cde2349fae9172a7657ffb7ac1a",
+      "sha256": "819a55302c9075754a24b24b83ea70aa59da4bae1e1888049a8d80c548540d10",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw6x/logo.png",
+      "bytes": 16468,
+      "sha1": "71bc118cfa57f8781f52e39d9d0986a8973a876e",
+      "sha256": "8f9d20e2ffb603e64a3ff0d20e70fbbe9d4365a380232e7f88aed830da2437ad",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw7-mod/capsule.jpg",
+      "bytes": 137701,
+      "sha1": "ace15a8f2d03a5133fa2da418f9693fc33248152",
+      "sha256": "78162fbb940825162fc36c509c8caa0175180e2336b239d30b246af8eec0500e",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw7-mod/hero.jpg",
+      "bytes": 168713,
+      "sha1": "114a1d24221f024779120ffe41394a0374539d05",
+      "sha256": "e81fb09ca72fac3387179be9484d908a690f8cdb4f0f1de0777c9de808c53fc1",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw7-mod/icon.ico",
+      "bytes": 8004,
+      "sha1": "c412afc12d1364e7b126a4f4916ed69b41a071b7",
+      "sha256": "ccce52b1d08c1dba18de1bf85cee3624c67d07224ea0bd91f6a0136c38af9670",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/iw7-mod/logo.png",
+      "bytes": 11749,
+      "sha1": "b32c65e521173838784e870b80dec0e5685055ae",
+      "sha256": "741e4d4af860f4c38df4eed6e38922878d042e3b19b68686955d5994a46dc0d5",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/s1x/capsule.jpg",
+      "bytes": 108029,
+      "sha1": "403043461c04be95409a8cfb0672cd82d8676c5d",
+      "sha256": "78e922e0809882282e50eb4a4e3db0a66cd122abf5277cbd2588b04f0aa37166",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/s1x/hero.jpg",
+      "bytes": 118461,
+      "sha1": "67dcda015930fb06c89f2b450d5fbc2ebcebc61b",
+      "sha256": "30ce01592084a3964451458f18d7da3d2191710e84590a92138a1370ebc9f80c",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/s1x/icon.ico",
+      "bytes": 21602,
+      "sha1": "a9a7e2867e39d3bed0d6a4f4d0cd69715b35b254",
+      "sha256": "03a82053b628b0953a3820e2e6ec1065b08ddd56e39c012b67991db86caa6723",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/s1x/logo.png",
+      "bytes": 23676,
+      "sha1": "0caf71e30834244ceb10561f8b3b9820d3238574",
+      "sha256": "07f30a90358f6395d37bd0d1288c639b07d00cb1e093a015b1a919aa5fbc338d",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/s2x/banner.jfif",
+      "bytes": 38346,
+      "sha1": "16079d526a9c3a8eda3d21545bc47cc49ceecf1d",
+      "sha256": "9d41728098c64f8996f537eccbedd403ce306caa40dc7dba2a6726543f3c5870",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/s2x/coverart.jpg",
+      "bytes": 22878,
+      "sha1": "2f8f30c46cb1577a65e4f5855997e38e4b613251",
+      "sha256": "0f00ecc3942d1442543c9554d89852696c68a45bad5820cdd3072444cc4e37be",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/s2x/logo-transparent.png",
+      "bytes": 61728,
+      "sha1": "f81a5c9e0fe8c7e7d224f2146c4e3a6c89d4b42f",
+      "sha256": "b2784962058b9194d5effc22b6b0c10e6526b42ea51b71fd079356d463c35d28",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/s2x/ww2logo.jfif",
+      "bytes": 11076,
+      "sha1": "81babc48391efc875cfdb53c7a405a2164f5077a",
+      "sha256": "a57593baab4c9e908c70cf6bc1c4be91ece4705ef6895138aa6c765b5bc62fc5",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/s2x/ww2logo.webp",
+      "bytes": 11670,
+      "sha1": "8f9055e6baecdbd3edee5dc6d7eab0d3ff4d29bc",
+      "sha256": "d906c4c12069864681deecb2f1b8a12625aba0efa92ed5c166dfbcdc3d8568de",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/t4/capsule.jpg",
+      "bytes": 166753,
+      "sha1": "cce9262c6053561ec3186fd8af7fa83d14590a78",
+      "sha256": "fca4f87ce593bfb3944353711fb27471fc76855717e9c3652249dbda929080fb",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/t4/hero.jpg",
+      "bytes": 157915,
+      "sha1": "76afedb707098d4514b03eb30fc179989debe5ad",
+      "sha256": "5756153b79ed3f7922969796164399e2418f004e7adab9eb8d58a615d4411880",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/t4/icon.ico",
+      "bytes": 175486,
+      "sha1": "9a41d27218c31163f470b31a87130e8487c5d603",
+      "sha256": "c5e52affa9be246a2cb7bcad8f78cca3b8aa9e86cb80e70ddfb16cfd734d7cf4",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/t4/logo.png",
+      "bytes": 147083,
+      "sha1": "27d14e03858bacb312fa244465ae0c94d9406da9",
+      "sha256": "152a4d91d3622b50ffba1f12807a5f563374522853700962b8580eef9b55b46d",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/t5/capsule.jpg",
+      "bytes": 104665,
+      "sha1": "a8d1119e9be87ca52d30863995b7a573a116259d",
+      "sha256": "163ce73575786a691780a759617a2429727006291aa1af37804a96a863e3d54c",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/t5/hero.jpg",
+      "bytes": 165827,
+      "sha1": "873b1f4685a01c507e93f357b09e91e8604c3950",
+      "sha256": "62b17bb5f93cffa80da0b440c601cc88998137c9a4670eca7ba7a88a3cfb1532",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/t5/icon.ico",
+      "bytes": 88379,
+      "sha1": "9ae29ac73beb306b445485dc73f52b414034c8ef",
+      "sha256": "e37fb2f9ddadd6e13f20891b10f633463bf057a39c86400dd673ea95f81314ee",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/t5/logo.png",
+      "bytes": 65858,
+      "sha1": "0755798d3d76e292028add5162a0e82915240f64",
+      "sha256": "660342bc0e0420ac41b54111d09116a85684c539a7c8198d8fb00e7c13a14909",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/t6/capsule.jpg",
+      "bytes": 67627,
+      "sha1": "41d39d640cf12ce46993b8081798edef73b99dac",
+      "sha256": "99c87f91e7f7cf73969b2f760c676e99761bbf5ee64bf2beab1ed5bd2f0a506a",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/t6/hero.jpg",
+      "bytes": 68078,
+      "sha1": "ecc9bb1330d7af3231e2a9c4cb6869f1e0630c6f",
+      "sha256": "cfd514d62ab456d13f52f8ac880f614d5ef0edb5c7c610b81401a9d34e04e587",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/t6/icon.ico",
+      "bytes": 17859,
+      "sha1": "6591aec954c9be4235006ed21919bb0fd2e40740",
+      "sha256": "b81c0df77e0b96c5264bf69a0720ad362ec078b859a5f2553714ed193b59f605",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/img/games/t6/logo.png",
+      "bytes": 13143,
+      "sha1": "37f07a1f468cc4160d7f8254e0f1f5022eac075b",
+      "sha256": "a7b5e06a3c30aafec2dfbcf156c1750d67c060c0a2d8943f81a08e71271dcf41",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/app/game-hub.js",
+      "bytes": 12163,
+      "sha1": "0cd0f3ed383f31bf746c04563a9320d17ceef97e",
+      "sha256": "806a340684feb9388a5914be70c9326314434593b568e31344460bf94d000e0d",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/app/main.js",
+      "bytes": 117842,
+      "sha1": "7faa431a230e84af71743fe9c854a62ef5be2e0e",
+      "sha256": "2f6ce93669cf5e9ae58d2278e00c7b4f48d9398971cbc2e0035b194637377d50",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/app/mods-view.js",
+      "bytes": 39496,
+      "sha1": "1c52a68b7bf2e46a1b72db1058ed760d1551a958",
+      "sha256": "17ebd3b0123634f88e807018a96d29e1aea18761b78e0171a6df0e25a78ce525",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/app/servers-view.js",
+      "bytes": 22164,
+      "sha1": "b16f200b86f5dac5067fab9b31628dc23de8bb99",
+      "sha256": "1b205f52858a4c3b6e8b51bd5827ad344a660e220c77bb0bd19903e7227c9e15",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/app/views.js",
+      "bytes": 73493,
+      "sha1": "466e336520f4da4606acb34174630d700e03f02d",
+      "sha256": "cb265cc7ea10460609f3bcc77d0e4170577aa426b42ed33b07807f102430f134",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/cb-friends.js",
+      "bytes": 70076,
+      "sha1": "caa8ab0efb396aba1584d52a9d65fa178b934e79",
+      "sha256": "a41c79d9674ad5c445d7d4ade4da4c9a92aa28f806513cfe13e1a52efd8b76a2",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/command.js",
+      "bytes": 28638,
+      "sha1": "1187bac025dba003622ef77691042edb154c35d8",
+      "sha256": "36172a800d0d2abcf3f1e7f5f0d82b36c17dcb7cfe1d905f0669cf878a2343a9",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/community.js",
+      "bytes": 37343,
+      "sha1": "9bac86335a86c2df9aa82e15f9327bdb559ebc2c",
+      "sha256": "c7d4d429fe81a7b75ed85b104bf56fe95d68b058294790a9206c645255e49f9c",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/discord-friends.js",
+      "bytes": 8549,
+      "sha1": "717f9df2292ca928ead56ae2ffc1af5a99c3aa64",
+      "sha256": "3494648ba4e0d058e162c241e7d1d58fea0fb9ccd4ab1f45ed778078f31ae3eb",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/dm.js",
+      "bytes": 12646,
+      "sha1": "ca7cce3da98054c98afc3593bcdd276c7ed132b1",
+      "sha256": "13b55c30cb5316439b55df94a458faaa899b74402414dad4ab7ce0b10d546814",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/i18n.js",
+      "bytes": 269066,
+      "sha1": "6c406229a2fd5f18725ec1090e5d83a6668295e0",
+      "sha256": "da5320be9b33fd7d01b968c004e2750c5ef0ba782b22776fb53fb900ff13731b",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/mod-queue.js",
+      "bytes": 6569,
+      "sha1": "867106f2dcacc22afbdaea24c189f18e08af2043",
+      "sha256": "db898a01357bc93bbdf64758af960d5d8ebf4f6883cf76d5585ae42df77b578c",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/moderation.js",
+      "bytes": 17184,
+      "sha1": "2ee1d2a7d5f52f469be93babc3f0de0c77fe2607",
+      "sha256": "d76c6acd5b290a15803c2811352b009f3bf97122676c4dd2f4c8f74ad1ffc35d",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/mods.js",
+      "bytes": 16958,
+      "sha1": "dfc3e1c5edc918125013321de9d724bd1bd8a944",
+      "sha256": "fa2c9dd1339e849c58fb53a2e3d361f7af72c298f8333b4875e387f3509021bc",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/player-counts.js",
+      "bytes": 4118,
+      "sha1": "9a003a0d0e665feb81c14c3ea5cb858549d85eab",
+      "sha256": "ee12551acb4ea868d6ff04f82ca607d808bd1bb23fa38bf850b774d0ce25e600",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/servers.js",
+      "bytes": 11387,
+      "sha1": "902684acff5cf40d1e94e2b5d76a60801dd97602",
+      "sha256": "a11b8e1e18c8a8d1435754517afa90bab92bc96420517ccad07883c2f28c214a",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/service-hosts.js",
+      "bytes": 1562,
+      "sha1": "087e4587c03f95739e2906a049ea69ed8eb4f8d5",
+      "sha256": "bb8b5025dd167b041d1a10357a690a1ef98a8ca790b0ef4ddc98c48787eae9eb",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/core/utils.js",
+      "bytes": 57020,
+      "sha1": "1777eb4d05e28cfa99f0deba68d6893dc3f87411",
+      "sha256": "3f4b904e52936429b7812aa071af3309b0519064d01db0a5f7327a71edb51f09",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/popups/component-selection-popup.js",
+      "bytes": 29979,
+      "sha1": "cb41b21739e7c5b09406e86f4420250735a49ffb",
+      "sha256": "d19c9be3f6bf907dc4a8cba2ac81443e1f669bd539659470f92210061ba3d490",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/popups/custom-server-popup.js",
+      "bytes": 5203,
+      "sha1": "cd60a2360e943d7cbc15a17068d1fc83dd2d5a9f",
+      "sha256": "e98a2c49dad459aa7dcae4ebb2358ad97aa809981c73cd469508cfc5a0cccfef",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/popups/game-mode-popup.js",
+      "bytes": 12403,
+      "sha1": "c3b60694d7d022cd504471b931da8885a7ccaa33",
+      "sha256": "e9f29629e0714b47bb999c9d3a23604e28ac8732c87b519ce7fee1610b2de1fc",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/popups/game-settings-popup.js",
+      "bytes": 40137,
+      "sha1": "cfc057178600d4c08fba0c3d53e050577ed72520",
+      "sha256": "960a68631d47d4c957ed4866467b5d67bf444f10a298a7871202779636c2f77f",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/popups/mod-detail-popup.js",
+      "bytes": 11582,
+      "sha1": "b45c4a7b49850e4daa7bd4106b781619344ee5d5",
+      "sha256": "6126e8eb1a190c3348046401b490cc6834f1de6cc010cae90fc17765b75b3b83",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/popups/redist-popup.js",
+      "bytes": 8938,
+      "sha1": "5e152c2aff2b07ec63828d67bf4c51d17fa18d82",
+      "sha256": "841d4b174af06f8e75044a398ca6f84fd69102500db9ad4ef4f944dcbc31ec99",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/popups/setup-flow-popup.js",
+      "bytes": 8029,
+      "sha1": "b9c2952f5a16586d7ab9ffc76157151f2e4c32d0",
+      "sha256": "249ddaef19ef0b0a605ce07c9cfd212cf6ebcf568b7df6cdaa05ebb8f1f7865a",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/ui/invite-prompt.js",
+      "bytes": 5958,
+      "sha1": "f30ec3c53d516536ffa39e0946dc980bef38b1ab",
+      "sha256": "193c8a2cf0ee5573981df205d0e78450ec5d0497bdd2ef78edc7a0e72584192a",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/ui/launch-redist-modal.js",
+      "bytes": 4284,
+      "sha1": "cf869009f211eb7e7dd2d8d4a1cb7dadfc333325",
+      "sha256": "95dda83a10c60e1a49a3de8c8effc9bbe6f0bb65b428768391493b30e0ba6537",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/ui/message-box.js",
+      "bytes": 1746,
+      "sha1": "a9aac97b230a3a028ffb46efa410deef6b331d42",
+      "sha256": "a869a8ed1dcb5b644ce26099910806c3a84f27a379e411d59d3c0cc81c0508fe",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/ui/person-menu.js",
+      "bytes": 20954,
+      "sha1": "a6fbb15a35abd6a833b8abf28cca9df0fc001151",
+      "sha256": "1ac3659eb9612458c8dec06fe3ffa317f5ce2c1712c18baff0980127076637e0",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/assets/js/ui/toast.js",
+      "bytes": 2430,
+      "sha1": "551479445d21cc6efac3345621bbab9d4a2f44d2",
+      "sha256": "b1f338b5d23c9afe3a6bf1e70e689d1084a8df95d5869cfc4d5dc512a8d72abe",
+      "transport": "raw"
+    },
+    {
+      "path": "data/launcher-ui/main.html",
+      "bytes": 47917,
+      "sha1": "01bd9a6f4a8a18eefb12f71871e4ebfe08b4bb48",
+      "sha256": "271f7a764791ef2229d33187199c33d432bebf9940805e351c0ad900b733df5e",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/aw.json",
+      "bytes": 477725,
+      "sha1": "6d167da5ef39ade07c188bb9d275bdd4fa3dc532",
+      "sha256": "9bdbcbae101f91b7e8d309e0201c9c498ddd93580df529ab4379bec12c5a3554",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/bo1.json",
+      "bytes": 60839,
+      "sha1": "dddc73cae98bf6870b467338e79dbad95a11b3f8",
+      "sha256": "df548cffd9ab802a00a31ab3679bf3ae28d1f2b0f4ed475ae6585e16a4641764",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/bo2.json",
+      "bytes": 113039,
+      "sha1": "5f44a361e9336fc6aebe207879485b843dbe5051",
+      "sha256": "f5a4e99fa8ab824da7f771b1b1fc31a41455159297aa1ef78897104bfaf58119",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/bo3.json",
+      "bytes": 221354,
+      "sha1": "6902c2857e5697907d7017005bb74e8e79a3b81b",
+      "sha256": "f6f19067cbce631dd4c36046ecc100690892bcd0d88bb358c0f2c917e2a943a8",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/bo4.json",
+      "bytes": 47476,
+      "sha1": "a48ef7b706edc1cb49584da6273edf28b0782aac",
+      "sha256": "5698fbc00d0d52b63dad6cf487886c9e7f77eeb5215e6ed692c67b96c78ee078",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/cod1.json",
+      "bytes": 3934,
+      "sha1": "f66b9a27c150e79ab9df92bd4441ea093a1e90e2",
+      "sha256": "1e7f5150f25f2d966909297832758a1ae3991f65495eb3dfe65bb930215d942b",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/cod2.json",
+      "bytes": 8488,
+      "sha1": "c146545b63589c449d529c2d848f6375fd454bbc",
+      "sha256": "732ee77facd788517d2666e32bae3a08de7dca6647ab997ebac63bbfd459ae8f",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/cod4.json",
+      "bytes": 32325,
+      "sha1": "355548c9df60462433d79d3a6af69ef0ee76a561",
+      "sha256": "67a83e3b562806942d2547b6211e3893930c4bac587ed7863dcf4a9ef95fda08",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/coduo.json",
+      "bytes": 9709,
+      "sha1": "77b3258ce86fcd0882cff59ff71e23a8ba7c8521",
+      "sha256": "c7693e911ddd453018ec5ddba12d2130dfb6a206cf972fd6a2926c1576f311e1",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/ghosts.json",
+      "bytes": 187988,
+      "sha1": "01ef3090554cdbb7594053dd5dcaff127689763c",
+      "sha256": "38ad6781c7e5469dbeb75d0d1204d1423cf8192edf6942874c52dbaa411e1d2e",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/hmw.json",
+      "bytes": 20078,
+      "sha1": "f5bb9c21187925ac0541715b017d1ef1d6b53b58",
+      "sha256": "7643447d5150980edc830d42589008ea24e3a25adf3617ebff33b4157eafa1a2",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/iw.json",
+      "bytes": 277774,
+      "sha1": "ef9dcaa87828bd7fc906e72199aa9f9ea0a97ea2",
+      "sha256": "603e5a5c4d1f86846eff500f8bb3793608a009f3535f58e693752cdd23177293",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/mw2.json",
+      "bytes": 62398,
+      "sha1": "6edfb8bec7e2c844c490a56500570e14f7a03624",
+      "sha256": "fd4fbd6aa041c434e18cee4a270b69d28cdcd9989e01463712e4ce9135d3c356",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/mw2r.json",
+      "bytes": 24995,
+      "sha1": "dde26736c061b642c6fdc71f12e7f06a692536a9",
+      "sha256": "2307f42f4bd29c7e5fdf09dc7aa1967765b997fa0b91616f73de22a5fc165817",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/mw3.json",
+      "bytes": 79042,
+      "sha1": "e318f4a610ba0d76d5a6cc87c658811e796d6fef",
+      "sha256": "66fc0f7e65038574e65b48e4389baca31028627ae034321eb57ca51bee8d884e",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/mwr.json",
+      "bytes": 989468,
+      "sha1": "0c8d028dbec082f5e484bcc59d9bd70b4a1d75dc",
+      "sha256": "00058c12ebb7e71711bdf5120957e881fd200adb05e6657c1c62db3a252d8094",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/waw.json",
+      "bytes": 41650,
+      "sha1": "90ede720345d076198a71c0cb557afa5caf3036b",
+      "sha256": "2a10fe86c88b89d4e27b175fc070e8f5c1de6ad361f7c2c2d0edcb2cfa6f5835",
+      "transport": "raw"
+    },
+    {
+      "path": "manifest/ww2.json",
+      "bytes": 82650,
+      "sha1": "e254fd0a876b793a25faf4aa16dba275f6544a5d",
+      "sha256": "04380b31b0f6c347694adb09e888fd108b94b48ae2cc79804421233cf8ace583",
+      "transport": "raw"
+    }
+  ]
+}

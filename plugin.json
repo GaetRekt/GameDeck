@@ -1,0 +1,23 @@
+{
+  "name": "GameDeck",
+  "author": "GameDeck contributors",
+  "flags": [
+    "root"
+  ],
+  "api_version": 2,
+  "publish": {
+    "tags": [
+      "games",
+      "library",
+      "downloads",
+      "controller",
+      "steam",
+      "decky-plugin",
+      "steam-deck",
+      "linux-gaming"
+    ],
+    "description": "Boutique et bibliothèque de jeux PC intégrées à Steam, pensées manette, pour Decky Loader. · A store and a library for PC games built into Steam, controller-first, for Decky Loader."
+  },
+  "version": "2.2.0-rc942",
+  "main": "dist/index.js"
+}
